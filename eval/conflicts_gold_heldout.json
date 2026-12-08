@@ -1,0 +1,42 @@
+{
+  "corpus": "data/heldout/documents",
+  "note": "Held-out corpus written and labelled after the detector was frozen. Not used for tuning.",
+  "conflicts": [
+    {
+      "a": "HO-POL-101@1.0#2.1",
+      "b": "HO-STD-102@2.0#2.1",
+      "severity": "contradiction",
+      "topic": "screen lock timeout"
+    },
+    {
+      "a": "HO-POL-101@1.0#4.1",
+      "b": "HO-PRC-103@1.1#2.1",
+      "severity": "contradiction",
+      "topic": "incident reporting deadline"
+    },
+    {
+      "a": "HO-GDL-104@1.0#2.1",
+      "b": "HO-STD-102@2.0#4.1",
+      "severity": "contradiction",
+      "topic": "personal devices for email"
+    },
+    {
+      "a": "HO-POL-101@1.0#2.2",
+      "b": "HO-STD-102@2.0#2.2",
+      "severity": "contradiction",
+      "topic": "disk encryption"
+    },
+    {
+      "a": "HO-STD-102@2.0#3.1",
+      "b": "HO-GDL-104@1.0#2.2",
+      "severity": "needs_review",
+      "topic": "USB storage"
+    },
+    {
+      "a": "HO-POL-101@1.0#5.1",
+      "b": "HO-STD-102@2.0#5.1",
+      "severity": "contradiction",
+      "topic": "log retention"
+    }
+  ]
+}

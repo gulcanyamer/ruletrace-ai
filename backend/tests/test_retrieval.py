@@ -8,7 +8,9 @@ from tests.conftest import make_record
 
 
 def test_bm25_prefers_rare_matching_terms():
-    index = BM25Index([["password", "change"], ["leave", "day"], ["password", "length", "character"]])
+    index = BM25Index(
+        [["password", "change"], ["leave", "day"], ["password", "length", "character"]]
+    )
     scores = index.scores(["character"])
     assert scores[2] > 0 and scores[0] == 0 and scores[1] == 0
     assert index.idf["character"] > index.idf["password"]
@@ -23,18 +25,27 @@ def test_hybrid_search_and_filters():
     records = [
         make_record("Passwords must be at least 14 characters long.", "POL-A-001", "1.1"),
         make_record("Annual leave is 25 days.", "POL-B-002", "1.1"),
-        make_record("Passwords must be 12 characters.", "POL-A-001", "9.9", is_latest=False,
-                    chunk_id="old", version="0.9"),
+        make_record(
+            "Passwords must be 12 characters.",
+            "POL-A-001",
+            "9.9",
+            is_latest=False,
+            chunk_id="old",
+            version="0.9",
+        ),
     ]
     idx = _index(records)
     for method in RetrievalMethod:
         hits = idx.search("password characters", method, k=3).hits
         assert hits[0].record.doc_code == "POL-A-001"
         assert all(h.record.is_latest for h in hits)
-    all_versions = idx.search("password characters", RetrievalMethod.BM25, k=3,
-                              filters=SearchFilters(latest_only=False)).hits
+    all_versions = idx.search(
+        "password characters", RetrievalMethod.BM25, k=3, filters=SearchFilters(latest_only=False)
+    ).hits
     assert {h.record.chunk_id for h in all_versions} >= {"POL-A-001-1.1", "old"}
-    only_b = idx.search("password", RetrievalMethod.HYBRID, k=3, filters=SearchFilters(doc_codes=["POL-B-002"]))
+    only_b = idx.search(
+        "password", RetrievalMethod.HYBRID, k=3, filters=SearchFilters(doc_codes=["POL-B-002"])
+    )
     assert all(h.record.doc_code == "POL-B-002" for h in only_b.hits)
 
 

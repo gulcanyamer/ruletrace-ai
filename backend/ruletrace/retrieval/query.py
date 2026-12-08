@@ -74,9 +74,9 @@ TR_EN_GLOSSARY: dict[str, str] = {
     "kaç": "how many",
 }
 
-_VERSION_HINT = re.compile(
-    r"\b(v\d+(\.\d+)?|version \d+(\.\d+)?|previous version|old version|older version|earlier version|"
-    r"superseded|before the update|changed|changes|eski sürüm|önceki sürüm|sürüm \d)",
+VERSION_HINT_RE = re.compile(
+    r"\b(v\d+(\.\d+)?|version \d+(\.\d+)?|(the )?(previous|old|older|earlier|current|latest|new) version( of)?|"
+    r"superseded|before the update|changed|changes|eski sürüm|önceki sürüm|sürüm \d+(\.\d+)?)",
     re.IGNORECASE,
 )
 
@@ -104,5 +104,5 @@ def analyze_query(query: str) -> AnalyzedQuery:
         language=language,
         retrieval_text=retrieval_text,
         expansions=expansions,
-        mentions_versions=bool(_VERSION_HINT.search(query)),
+        mentions_versions=bool(VERSION_HINT_RE.search(query)),
     )

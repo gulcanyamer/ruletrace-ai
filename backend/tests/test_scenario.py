@@ -2,9 +2,13 @@ from ruletrace.rules.scenario import Outcome, extract_facets
 
 
 def test_facet_extraction_english_and_turkish():
-    f = extract_facets("An employee wants to access confidential files from a personal laptop while working abroad.")
+    f = extract_facets(
+        "An employee wants to access confidential files from a personal laptop while working abroad."
+    )
     assert (f.device, f.location, f.data_classes) == ("personal", "abroad", {"confidential"})
-    t = extract_facets("Çalışan yurt dışında kişisel bilgisayarından gizli dosyalara erişmek istiyor.")
+    t = extract_facets(
+        "Çalışan yurt dışında kişisel bilgisayarından gizli dosyalara erişmek istiyor."
+    )
     assert (t.device, t.location, t.data_classes) == ("personal", "abroad", {"confidential"})
     assert extract_facets("Working without the VPN for 45 days").vpn is False
     assert extract_facets("Working without the VPN for 45 days").duration_days == 45

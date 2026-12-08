@@ -1,0 +1,78 @@
+{
+  "corpus": "data/demo/documents",
+  "note": "Labelled by reading the documents. The detector was developed on this corpus, so these numbers measure fit, not generalisation.",
+  "conflicts": [
+    {
+      "a": "POL-SEC-001@3.0#4.2",
+      "b": "POL-IAM-002@1.2#3.1",
+      "severity": "contradiction",
+      "topic": "password rotation"
+    },
+    {
+      "a": "POL-SEC-001@3.0#4.1",
+      "b": "POL-IAM-002@1.2#3.2",
+      "severity": "contradiction",
+      "topic": "password length"
+    },
+    {
+      "a": "POL-SEC-001@3.0#7.1",
+      "b": "SOP-INC-008@2.1#2.1",
+      "severity": "contradiction",
+      "topic": "incident reporting deadline"
+    },
+    {
+      "a": "POL-RW-003@1.1#3.2",
+      "b": "POL-TRV-005@1.0#2.2",
+      "severity": "contradiction",
+      "topic": "days abroad"
+    },
+    {
+      "a": "HB-EMP-007@4.0#4.1",
+      "b": "POL-TRV-005@1.0#2.2",
+      "severity": "contradiction",
+      "topic": "days abroad"
+    },
+    {
+      "a": "POL-RET-010@1.0#2.1",
+      "b": "POL-SEC-001@3.0#6.1",
+      "severity": "contradiction",
+      "topic": "log retention"
+    },
+    {
+      "a": "POL-DATA-004@2.0#3.1",
+      "b": "POL-BYOD-006@1.0#3.2",
+      "severity": "needs_review",
+      "topic": "confidential data on personal devices"
+    },
+    {
+      "a": "POL-RW-003@1.1#4.1",
+      "b": "POL-BYOD-006@1.0#3.2",
+      "severity": "needs_review",
+      "topic": "confidential data on personal devices"
+    },
+    {
+      "a": "POL-TRV-005@1.0#3.2",
+      "b": "POL-RW-003@1.1#4.2",
+      "severity": "needs_review",
+      "topic": "personal devices abroad"
+    },
+    {
+      "a": "POL-TRV-005@1.0#3.2",
+      "b": "POL-BYOD-006@1.0#3.1",
+      "severity": "needs_review",
+      "topic": "personal devices abroad"
+    },
+    {
+      "a": "POL-TRV-005@1.0#3.2",
+      "b": "POL-BYOD-006@1.0#3.2",
+      "severity": "needs_review",
+      "topic": "personal devices abroad"
+    },
+    {
+      "a": "POL-RW-003@1.1#3.3",
+      "b": "POL-TRV-005@1.0#2.2",
+      "severity": "needs_review",
+      "topic": "approver for work abroad"
+    }
+  ]
+}

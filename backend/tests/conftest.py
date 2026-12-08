@@ -15,7 +15,9 @@ from ruletrace.services import RuleTraceService
 DEMO_DIR = REPO_ROOT / "data" / "demo" / "documents"
 
 
-def make_record(text: str, doc_code: str = "POL-TST-001", clause_id: str = "1.1", **kw) -> ChunkRecord:
+def make_record(
+    text: str, doc_code: str = "POL-TST-001", clause_id: str = "1.1", **kw
+) -> ChunkRecord:
     defaults = dict(
         chunk_id=f"{doc_code}-{clause_id}",
         document_id=kw.pop("document_id", doc_code),
@@ -54,7 +56,9 @@ def demo_service(tmp_path_factory: pytest.TempPathFactory) -> RuleTraceService:
 
 @pytest.fixture()
 def api_client(tmp_path: Path) -> TestClient:
-    settings = Settings(data_dir=tmp_path, embedding_backend=EmbeddingBackend.HASHING, max_upload_mb=1)
+    settings = Settings(
+        data_dir=tmp_path, embedding_backend=EmbeddingBackend.HASHING, max_upload_mb=1
+    )
     service = RuleTraceService(settings, embedder=HashingEmbedder())
     with TestClient(create_app(settings, service)) as client:
         yield client

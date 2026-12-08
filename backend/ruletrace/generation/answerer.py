@@ -27,7 +27,7 @@ from ruletrace.retrieval.index import (
     SearchHit,
     SearchIndex,
 )
-from ruletrace.retrieval.query import AnalyzedQuery, analyze_query
+from ruletrace.retrieval.query import VERSION_HINT_RE, AnalyzedQuery, analyze_query
 from ruletrace.rules.conflicts import ConflictFinding
 from ruletrace.security import detect_injection
 from ruletrace.text import quote_in_text, split_sentences, tokenize
@@ -136,11 +136,19 @@ class Answer:
 class AbstentionPolicy:
     min_query_term_coverage: float = 0.5
     min_dense_similarity: float = 0.35
+    # A further evidence passage is cited only if it covers at least this share
+    # of the query terms covered by the best passage.
+    evidence_coverage_ratio: float = 1.0
 
 
 def query_terms(aq: AnalyzedQuery) -> set[str]:
-    """Content terms of the question (plus English expansions for Turkish questions)."""
-    words = [w for w in tokenize(aq.original) if w not in _QUESTION_WORDS]
+    """Content terms of the question (plus English expansions for Turkish questions).
+
+    Version references ("in version 2.0", "previous version") describe document
+    metadata, not clause text, so they are removed before measuring coverage.
+    """
+    text = VERSION_HINT_RE.sub(" ", aq.original)
+    words = [w for w in tokenize(text) if w not in _QUESTION_WORDS]
     if aq.language == "tr":
         # Turkish words rarely occur in English documents; judge coverage on the expansions.
         words = [w for e in aq.expansions for w in tokenize(e) if w not in _QUESTION_WORDS]
@@ -296,8 +304,9 @@ class AnswerService:
     def _select_evidence(self, aq: AnalyzedQuery, hits: list[SearchHit]) -> list[SearchHit]:
         """Keep the hits that actually mention the question's content terms.
 
-        The top hit is always kept. Further hits must cover at least 60% as many
-        query terms as the best-covering hit, so weakly related clauses are not cited.
+        The top hit is always kept. Further hits must cover at least a set share
+        (AbstentionPolicy.evidence_coverage_ratio) of the query terms covered by the
+        best-covering hit, so weakly related clauses are not cited.
         """
         terms = query_terms(aq)
 
@@ -309,7 +318,7 @@ class AnswerService:
         for h in hits[1:5]:
             if len(chosen) >= self.evidence_k:
                 break
-            if best and cov(h) >= max(1, math.ceil(0.6 * best)):
+            if best and cov(h) >= max(1, math.ceil(self.policy.evidence_coverage_ratio * best)):
                 chosen.append(h)
         return chosen
 
@@ -409,7 +418,7 @@ def _missing_text(aq: AnalyzedQuery, signals: dict[str, float]) -> str:
     terms = ", ".join(sorted(query_terms(aq))) or "(no content terms)"
     return (
         f"Searched for: {terms}. Best evidence covered {signals['query_term_coverage']:.0%} of these "
-        f"terms (threshold {int(100 * AbstentionPolicy.min_query_term_coverage)}%). "
+        "terms. "
         "The topic may not be covered by the uploaded documents."
     )
 

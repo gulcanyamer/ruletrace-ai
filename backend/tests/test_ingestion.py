@@ -77,7 +77,9 @@ def test_pdf_clause_split_by_page_break_is_rejoined():
 
 
 def test_classification_and_topics():
-    assert classify_document("Security Incident Response Procedure", "SOP-INC-008")[0] == "procedure"
+    assert (
+        classify_document("Security Incident Response Procedure", "SOP-INC-008")[0] == "procedure"
+    )
     assert classify_document("Access Control Standard", "POL-IAM-002")[0] == "standard"
     assert "authentication" in tag_topics("Passwords and MFA. Password rules. MFA for all.")
 
@@ -96,8 +98,13 @@ def test_pipeline_rejects_duplicates_and_flags_injection(tmp_path: Path):
     with db.session() as s, pytest.raises(ValidationFailed):
         ingest_bytes(s, "big.txt", b"x" * 20_000, tmp_path, max_bytes=10_000)
     with db.session() as s:
-        result = ingest_bytes(s, "vendor.pdf", (DEMO_DIR / "DOC-VND-009_v1.0.pdf").read_bytes(), tmp_path,
-                              max_bytes=10**7)
+        result = ingest_bytes(
+            s,
+            "vendor.pdf",
+            (DEMO_DIR / "DOC-VND-009_v1.0.pdf").read_bytes(),
+            tmp_path,
+            max_bytes=10**7,
+        )
         flagged = [c for c in result.document.chunks if c.injection_flags]
         assert [c.clause_id for c in flagged] == ["4.2"]
         assert any("injection" in w for w in result.warnings)

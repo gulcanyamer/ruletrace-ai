@@ -1,4 +1,12 @@
-from ruletrace.text import detect_language, jaccard, quote_in_text, shingles, split_sentences, stem, tokenize
+from ruletrace.text import (
+    detect_language,
+    jaccard,
+    quote_in_text,
+    shingles,
+    split_sentences,
+    stem,
+    tokenize,
+)
 
 
 def test_stem_handles_plurals_and_suffixes():
@@ -27,7 +35,11 @@ def test_quote_in_text_ignores_case_and_spacing():
 
 
 def test_split_sentences():
-    assert split_sentences("One rule. Two rules! 3. Three") == ["One rule.", "Two rules!", "3. Three"]
+    assert split_sentences("One rule. Two rules! 3. Three") == [
+        "One rule.",
+        "Two rules!",
+        "3. Three",
+    ]
 
 
 def test_jaccard_of_shingles():

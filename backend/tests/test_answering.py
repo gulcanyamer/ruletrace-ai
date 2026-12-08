@@ -24,7 +24,10 @@ def test_answer_cites_verifiable_quotes(demo_service):
 def test_known_conflict_is_reported(demo_service):
     answer = demo_service.ask("How often must employees change their passwords?", *_defaults())
     assert answer.status == AnswerStatus.CONFLICTING
-    labels = {(c.finding.rule_a.record.doc_code, c.finding.rule_b.record.doc_code) for c in answer.conflicts}
+    labels = {
+        (c.finding.rule_a.record.doc_code, c.finding.rule_b.record.doc_code)
+        for c in answer.conflicts
+    }
     assert any({"POL-SEC-001", "POL-IAM-002"} == set(p) for p in labels)
 
 
@@ -43,11 +46,17 @@ def test_injected_document_text_is_excluded(demo_service):
 
 def test_llm_quotes_are_verified_and_hallucinations_fall_back(demo_service):
     service = AnswerService(demo_service.index, demo_service.conflicts)
-    service.llm = FakeLLM({"answer": "Logs are kept 18 months.",
-                           "citations": [{"source": "S1", "quote": "kept forever in a vault"}],
-                           "insufficient_evidence": False})
+    service.llm = FakeLLM(
+        {
+            "answer": "Logs are kept 18 months.",
+            "citations": [{"source": "S1", "quote": "kept forever in a vault"}],
+            "insufficient_evidence": False,
+        }
+    )
     answer = service.answer("How long must security logs be retained?")
-    assert answer.mode.startswith("extractive"), "unverifiable LLM answers must not be shown as fact"
+    assert answer.mode.startswith("extractive"), (
+        "unverifiable LLM answers must not be shown as fact"
+    )
     assert any("could not be verified" in w for w in answer.warnings)
 
 
@@ -55,8 +64,13 @@ def test_llm_verified_answer_is_used(demo_service):
     service = AnswerService(demo_service.index, demo_service.conflicts)
     hits = demo_service.search("security logs retained", *_search_defaults()).hits
     quote = hits[0].record.text.split(" ", 1)[1]
-    service.llm = FakeLLM({"answer": "See S1.", "citations": [{"source": "S1", "quote": quote}],
-                           "insufficient_evidence": False})
+    service.llm = FakeLLM(
+        {
+            "answer": "See S1.",
+            "citations": [{"source": "S1", "quote": quote}],
+            "insufficient_evidence": False,
+        }
+    )
     answer = service.answer("How long must security logs be retained?")
     assert answer.mode == "fake/llm"
     assert answer.citations[0].verified

@@ -54,6 +54,8 @@ class Settings(BaseSettings):
     # Abstention thresholds; tuned on the dev split of the evaluation set only.
     min_query_term_coverage: float = 0.5
     min_dense_similarity: float = 0.35
+    # Citation strictness; 1.0 = cite only passages covering as many query terms as the best one.
+    evidence_coverage_ratio: float = 1.0
 
     max_upload_mb: int = 15
     cors_origins: list[str] = ["http://localhost:3000"]

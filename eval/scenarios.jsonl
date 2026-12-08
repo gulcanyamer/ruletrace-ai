@@ -1,0 +1,10 @@
+{"id": "s01", "scenario": "An employee wants to access confidential company files from a personal laptop while working abroad.", "expected_outcome": "conflicting_policies_human_review"}
+{"id": "s02", "scenario": "An employee wants to access confidential files from home on a personal laptop that is not enrolled in MDM.", "expected_outcome": "non_compliant"}
+{"id": "s03", "scenario": "A developer wants to paste source code into ChatGPT to debug it.", "expected_outcome": "non_compliant"}
+{"id": "s04", "scenario": "Someone wants to bring a cake to the office on Friday.", "expected_outcome": "insufficient_information"}
+{"id": "s05", "scenario": "An employee will work from Spain for 20 days using a company laptop and the corporate VPN, with written approval from the manager and the Information Security Office.", "expected_outcome": "conditionally_compliant"}
+{"id": "s06", "scenario": "An employee wants to share customer contracts with an external partner by personal email.", "expected_outcome": "non_compliant"}
+{"id": "s07", "scenario": "An intern wants to work remotely 4 days per week.", "expected_outcome": "non_compliant"}
+{"id": "s08", "scenario": "An employee wants to copy restricted customer personal data to a USB flash drive.", "expected_outcome": "non_compliant"}
+{"id": "s09", "scenario": "Bir çalışan yurt dışındayken kişisel bilgisayarından gizli şirket dosyalarına erişmek istiyor.", "expected_outcome": "conflicting_policies_human_review"}
+{"id": "s10", "scenario": "An employee wants to use the company laptop with the corporate VPN to read internal announcements from home.", "expected_outcome": "compliant"}
