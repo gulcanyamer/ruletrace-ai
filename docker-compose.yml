@@ -1,0 +1,43 @@
+services:
+  backend:
+    image: ruletrace-backend:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Inside Compose, Ollama (optional profile below) is reachable by service name.
+      RULETRACE_OLLAMA_BASE_URL: ${RULETRACE_OLLAMA_BASE_URL:-http://ollama:11434}
+    volumes:
+      - ruletrace-data:/app/var
+    ports:
+      - "8000:8000"
+
+  frontend:
+    image: ruletrace-frontend:local
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+
+  # Optional local LLM: docker compose --profile llm up
+  # then: docker compose exec ollama ollama pull qwen2.5:7b-instruct
+  # and set RULETRACE_LLM_PROVIDER=ollama in .env
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["llm"]
+    volumes:
+      - ollama-models:/root/.ollama
+    ports:
+      - "11434:11434"
+
+volumes:
+  ruletrace-data:
+  ollama-models:
