@@ -5,19 +5,22 @@ The sources in data/demo/source are plain text with a metadata header and
 ingestion pipeline be exercised end to end (page tracking for PDF, paragraph
 styles for DOCX, plain text for TXT).
 
-Usage: uv run --project backend python scripts/generate_demo_documents.py
+Usage:
+  uv run --project backend python scripts/generate_demo_documents.py           # demo corpus
+  uv run --project backend python scripts/generate_demo_documents.py heldout   # held-out test corpus
 """
 
 from __future__ import annotations
 
+import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 from docx import Document as DocxDocument
 from fpdf import FPDF
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_DIR = ROOT / "data" / "demo" / "source"
-OUTPUT_DIR = ROOT / "data" / "demo" / "documents"
+CORPORA = {"demo": ROOT / "data" / "demo", "heldout": ROOT / "data" / "heldout"}
 
 # Which output format each demo document is rendered to. Most are PDF because
 # PDF is the most common format for policies and has real page numbers.
@@ -27,7 +30,9 @@ FORMATS = {
     "POL-RET-010_v1.0": "txt",
 }
 
-FOOTER = "Quillon Systems Inc. (fictional) - synthetic demo document"
+FOOTER = "Fictional company - synthetic document"
+# Fixed timestamps keep the generated files byte-for-byte reproducible.
+FIXED_DATE = datetime(2026, 1, 1, tzinfo=UTC)
 
 
 class PolicyPdf(FPDF):
@@ -40,6 +45,7 @@ class PolicyPdf(FPDF):
 
 def render_pdf(lines: list[str], target: Path) -> None:
     pdf = PolicyPdf(format=(148, 210))  # A5 in millimetres
+    pdf.set_creation_date(FIXED_DATE)
     pdf.set_auto_page_break(auto=True, margin=18)
     pdf.set_margins(14, 14, 14)
     pdf.add_page()
@@ -55,7 +61,7 @@ def render_pdf(lines: list[str], target: Path) -> None:
             pdf.set_font("Helvetica", style="B", size=14)
             # Controlled documents usually carry an explicit "Title:" field in the header.
             pdf.multi_cell(0, 8, line, new_x="LMARGIN", new_y="NEXT")
-            pdf.set_title(line[len("Title: "):])
+            pdf.set_title(line[len("Title: ") :])
         else:
             pdf.set_font("Helvetica", size=9.5)
             pdf.multi_cell(0, 5, line, new_x="LMARGIN", new_y="NEXT")
@@ -64,6 +70,8 @@ def render_pdf(lines: list[str], target: Path) -> None:
 
 def render_docx(lines: list[str], target: Path) -> None:
     doc = DocxDocument()
+    doc.core_properties.created = doc.core_properties.modified = FIXED_DATE.replace(tzinfo=None)
+    doc.core_properties.author = "RuleTrace demo generator"
     for line in lines:
         if not line.strip():
             continue
@@ -71,7 +79,7 @@ def render_docx(lines: list[str], target: Path) -> None:
             doc.add_heading(line[2:], level=1)
         elif line.startswith("Title: "):
             doc.add_paragraph(line).runs[0].bold = True
-            doc.core_properties.title = line[len("Title: "):]
+            doc.core_properties.title = line[len("Title: ") :]
         else:
             doc.add_paragraph(line)
     doc.save(str(target))
@@ -84,15 +92,16 @@ def render_txt(lines: list[str], target: Path) -> None:
     target.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
-def main() -> None:
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    for source in sorted(SOURCE_DIR.glob("*.md")):
+def main(corpus: str = "demo") -> None:
+    source_dir, output_dir = CORPORA[corpus] / "source", CORPORA[corpus] / "documents"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    for source in sorted(source_dir.glob("*.md")):
         lines = source.read_text(encoding="utf-8").splitlines()
         fmt = FORMATS.get(source.stem, "pdf")
-        target = OUTPUT_DIR / f"{source.stem}.{fmt}"
+        target = output_dir / f"{source.stem}.{fmt}"
         {"pdf": render_pdf, "docx": render_docx, "txt": render_txt}[fmt](lines, target)
         print(f"rendered {target.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "demo")
