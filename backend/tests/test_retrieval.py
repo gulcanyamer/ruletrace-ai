@@ -65,3 +65,12 @@ def test_turkish_query_expansion():
     assert aq.language == "tr"
     assert "abroad" in aq.retrieval_text and "days" in aq.retrieval_text
     assert analyze_query("What changed in version 3.0?").mentions_versions
+
+
+def test_turkish_query_keeps_acronyms_and_doc_codes():
+    from ruletrace.retrieval.query import analyze_query
+
+    analyzed = analyze_query("Uzaktan çalışırken VPN zorunlu mu? POL-RW-003 ne diyor?")
+    assert "VPN" in analyzed.expansions
+    assert "POL-RW-003" in analyzed.expansions
+    assert "must mandatory" in analyzed.expansions

@@ -72,7 +72,15 @@ TR_EN_GLOSSARY: dict[str, str] = {
     "deneme süresi": "probation",
     "stajyer": "interns",
     "kaç": "how many",
+    "zorunlu": "must mandatory",
+    "gerekli": "required must",
+    "yasak": "prohibited must not",
+    "kullan": "use",
 }
+
+# Acronyms and document codes (VPN, MFA, POL-SEC-001) are the same in both
+# languages, so they are carried over to the English expansion unchanged.
+LANGUAGE_NEUTRAL_RE = re.compile(r"\b(?:[A-Z]{2,}[A-Z0-9]*(?:-[A-Z0-9]+)*)\b")
 
 VERSION_HINT_RE = re.compile(
     r"\b(v\d+(\.\d+)?|version \d+(\.\d+)?|(the )?(previous|old|older|earlier|current|latest|new) version( of)?|"
@@ -98,6 +106,9 @@ def analyze_query(query: str) -> AnalyzedQuery:
         for tr, en in TR_EN_GLOSSARY.items():
             if tr in lowered:
                 expansions.append(en)
+        for token in LANGUAGE_NEUTRAL_RE.findall(query):
+            if token.lower() not in " ".join(expansions):
+                expansions.append(token)
     retrieval_text = query if not expansions else f"{query} {' '.join(expansions)}"
     return AnalyzedQuery(
         original=query,

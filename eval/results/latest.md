@@ -1,6 +1,6 @@
 # RuleTrace AI evaluation report
 
-Generated 2026-12-08T21:03:37+00:00 with ruletrace 0.1.0 (Python 3.13.18, 4 CPU cores).
+Generated 2026-12-08T21:10:05+00:00 with ruletrace 0.1.0 (Python 3.13.18, 4 CPU cores).
 
 - Embeddings: `wordllama/l2_supercat-256` (wordllama)
 - Answer generation: `extractive (no LLM)`
@@ -14,17 +14,17 @@ Generated 2026-12-08T21:03:37+00:00 with ruletrace 0.1.0 (Python 3.13.18, 4 CPU 
 
 | Method | n | Recall@1 | Recall@3 | Recall@5 | Precision@3 | MRR | EN MRR | TR MRR | p50 latency |
 |---|---|---|---|---|---|---|---|---|---|
-| bm25 | 51 | 0.711 | 0.900 | 0.944 | 0.412 | 0.903 | 0.893 | 1.000 | 0.2 ms |
-| dense | 51 | 0.753 | 0.904 | 0.954 | 0.412 | 0.935 | 0.939 | 0.900 | 0.3 ms |
-| hybrid | 51 | 0.750 | 0.930 | 0.967 | 0.425 | 0.940 | 0.933 | 1.000 | 0.4 ms |
+| bm25 | 51 | 0.711 | 0.900 | 0.944 | 0.412 | 0.903 | 0.893 | 1.000 | 0.1 ms |
+| dense | 51 | 0.753 | 0.904 | 0.954 | 0.412 | 0.935 | 0.939 | 0.900 | 0.2 ms |
+| hybrid | 51 | 0.750 | 0.930 | 0.967 | 0.425 | 0.940 | 0.933 | 1.000 | 0.3 ms |
 
 ## Answers (hybrid retrieval)
 
 | Split | n | Abstention acc. | Abstention P / R | Citation precision | Citation recall | Quote verification | Fact recall | Conflict flagged (expected) | p50 latency |
 |---|---|---|---|---|---|---|---|---|---|
-| dev | 32 | 100.0% | 1.00 / 1.00 | 90.4% | 92.6% | 100.0% | 92.3% | 100.0% (n=4) | 0.8 ms |
-| test | 31 | 90.3% | 0.80 / 0.67 | 89.6% | 93.1% | 100.0% | 100.0% | 83.3% (n=6) | 0.9 ms |
-| overall | 63 | 95.2% | 0.91 / 0.83 | 90.0% | 92.8% | 100.0% | 96.0% | 90.0% (n=10) | 0.8 ms |
+| dev | 32 | 100.0% | 1.00 / 1.00 | 90.4% | 92.6% | 100.0% | 92.3% | 100.0% (n=4) | 0.7 ms |
+| test | 31 | 90.3% | 0.80 / 0.67 | 89.6% | 93.1% | 100.0% | 100.0% | 83.3% (n=6) | 0.7 ms |
+| overall | 63 | 95.2% | 0.91 / 0.83 | 90.0% | 92.8% | 100.0% | 96.0% | 90.0% (n=10) | 0.7 ms |
 
 By category (all splits):
 
