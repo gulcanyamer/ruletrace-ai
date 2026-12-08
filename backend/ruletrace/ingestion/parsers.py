@@ -44,9 +44,8 @@ def detect_format(filename: str, data: bytes) -> str:
         raise UnsupportedFileError("File has a .pdf extension but is not a valid PDF.")
     if fmt == "docx" and not data.startswith(_ZIP_MAGIC):
         raise UnsupportedFileError("File has a .docx extension but is not a valid DOCX archive.")
-    if fmt == "txt":
-        if b"\x00" in data[:4096]:
-            raise UnsupportedFileError("Text file appears to be binary.")
+    if fmt == "txt" and b"\x00" in data[:4096]:
+        raise UnsupportedFileError("Text file appears to be binary.")
     return fmt
 
 
@@ -99,7 +98,9 @@ def _parse_pdf(data: bytes) -> ParsedFile:
                 _CLAUSE_START.match(line) or _HEADING_START.match(line) or _META_START.match(line)
             )
             if current is None or starts_new or current.page != page_no:
-                current = Block(text=line, page=page_no, is_heading=bool(_HEADING_START.match(line)))
+                current = Block(
+                    text=line, page=page_no, is_heading=bool(_HEADING_START.match(line))
+                )
                 blocks.append(current)
             else:
                 current.text = _join_wrapped(current.text, line)
@@ -114,7 +115,12 @@ def _repeated_lines(page_lines: list[list[str]]) -> set[str]:
     """Lines (e.g. footers with page numbers) that repeat on most pages are boilerplate."""
     if len(page_lines) < 2:
         # A one-page document: treat 'Page N' footers as boilerplate anyway.
-        return {_normalize_digits(ln) for lines in page_lines for ln in lines if re.search(r"\bpage \d+\s*$", ln.lower())}
+        return {
+            _normalize_digits(ln)
+            for lines in page_lines
+            for ln in lines
+            if re.search(r"\bpage \d+\s*$", ln.lower())
+        }
     counts = Counter(_normalize_digits(ln) for lines in page_lines for ln in set(lines))
     threshold = max(2, int(0.6 * len(page_lines)))
     return {ln for ln, c in counts.items() if c >= threshold}
@@ -127,14 +133,24 @@ def _join_wrapped(previous: str, line: str) -> str:
 
 
 def _merge_cross_page(blocks: list[Block]) -> list[Block]:
-    """Merge a paragraph that continues on the next page (starts lowercase)."""
+    """Re-join a paragraph that was split by a page break.
+
+    A block on a new page continues the previous one when it does not start a
+    clause/heading and the previous block did not end a sentence.
+    """
     merged: list[Block] = []
     for block in blocks:
-        if merged and block.page != merged[-1].page and block.text[:1].islower():
+        if merged and block.page != merged[-1].page and _continues(merged[-1].text, block.text):
             merged[-1].text = _join_wrapped(merged[-1].text, block.text)
         else:
             merged.append(block)
     return merged
+
+
+def _continues(previous: str, text: str) -> bool:
+    if _CLAUSE_START.match(text) or _HEADING_START.match(text) or _META_START.match(text):
+        return False
+    return text[:1].islower() or not previous.rstrip().endswith((".", ":", ";", "?", "!"))
 
 
 # ----------------------------------------------------------------------------- DOCX
