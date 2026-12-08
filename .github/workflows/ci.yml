@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Tests
+        run: uv run pytest -q
+      - name: Evaluation benchmark (offline, no LLM)
+        run: uv run python ../scripts/run_evaluation.py --name ci
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-report
+          path: eval/results/ci.*
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build
+      - name: Smoke test
+        run: |
+          docker compose up -d
+          for i in $(seq 1 40); do curl -fs localhost:8000/api/health && break; sleep 3; done
+          curl -fs localhost:8000/api/stats
+          for i in $(seq 1 20); do curl -fs -o /dev/null localhost:3000/ && break; sleep 3; done
+          curl -fs -o /dev/null localhost:3000/assistant
+      - if: always()
+        run: docker compose logs --no-color | tail -100
