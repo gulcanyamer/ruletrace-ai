@@ -1,6 +1,6 @@
 # RuleTrace AI evaluation report
 
-Generated 2026-12-08T20:52:52+00:00 with ruletrace 0.1.0 (Python 3.13.18, 4 CPU cores).
+Generated 2026-12-08T21:03:37+00:00 with ruletrace 0.1.0 (Python 3.13.18, 4 CPU cores).
 
 - Embeddings: `wordllama/l2_supercat-256` (wordllama)
 - Answer generation: `extractive (no LLM)`
@@ -14,24 +14,24 @@ Generated 2026-12-08T20:52:52+00:00 with ruletrace 0.1.0 (Python 3.13.18, 4 CPU 
 
 | Method | n | Recall@1 | Recall@3 | Recall@5 | Precision@3 | MRR | EN MRR | TR MRR | p50 latency |
 |---|---|---|---|---|---|---|---|---|---|
-| bm25 | 51 | 0.711 | 0.900 | 0.944 | 0.412 | 0.903 | 0.893 | 1.000 | 0.1 ms |
-| dense | 51 | 0.753 | 0.904 | 0.954 | 0.412 | 0.935 | 0.939 | 0.900 | 0.1 ms |
-| hybrid | 51 | 0.750 | 0.930 | 0.967 | 0.425 | 0.940 | 0.933 | 1.000 | 0.3 ms |
+| bm25 | 51 | 0.711 | 0.900 | 0.944 | 0.412 | 0.903 | 0.893 | 1.000 | 0.2 ms |
+| dense | 51 | 0.753 | 0.904 | 0.954 | 0.412 | 0.935 | 0.939 | 0.900 | 0.3 ms |
+| hybrid | 51 | 0.750 | 0.930 | 0.967 | 0.425 | 0.940 | 0.933 | 1.000 | 0.4 ms |
 
 ## Answers (hybrid retrieval)
 
 | Split | n | Abstention acc. | Abstention P / R | Citation precision | Citation recall | Quote verification | Fact recall | Conflict flagged (expected) | p50 latency |
 |---|---|---|---|---|---|---|---|---|---|
-| dev | 32 | 100.0% | 1.00 / 1.00 | 90.4% | 90.7% | 100.0% | 88.5% | 100.0% (n=4) | 0.8 ms |
-| test | 31 | 90.3% | 0.80 / 0.67 | 89.6% | 93.1% | 100.0% | 100.0% | 83.3% (n=6) | 0.8 ms |
-| overall | 63 | 95.2% | 0.91 / 0.83 | 90.0% | 91.8% | 100.0% | 94.0% | 90.0% (n=10) | 0.8 ms |
+| dev | 32 | 100.0% | 1.00 / 1.00 | 90.4% | 92.6% | 100.0% | 92.3% | 100.0% (n=4) | 0.8 ms |
+| test | 31 | 90.3% | 0.80 / 0.67 | 89.6% | 93.1% | 100.0% | 100.0% | 83.3% (n=6) | 0.9 ms |
+| overall | 63 | 95.2% | 0.91 / 0.83 | 90.0% | 92.8% | 100.0% | 96.0% | 90.0% (n=10) | 0.8 ms |
 
 By category (all splits):
 
 | Category | n | Abstention acc. | Citation precision | Fact recall |
 |---|---|---|---|---|
 | ambiguous | 2 | 100.0% | 16.7% | 50.0% |
-| conflict | 7 | 85.7% | 88.9% | 83.3% |
+| conflict | 7 | 85.7% | 88.9% | 100.0% |
 | factual | 31 | 100.0% | 96.8% | 96.8% |
 | injection | 3 | 66.7% | 100.0% | 100.0% |
 | multi_doc | 2 | 100.0% | 100.0% | 100.0% |
@@ -78,7 +78,3 @@ Outcome accuracy: 70.0% (n=10).
 | s08 | non_compliant | non_compliant |
 | s09 | conflicting_policies_human_review | conflicting_policies_human_review |
 | s10 | compliant | conditionally_compliant ✗ |
-
-## Abstention threshold tuning (dev split only)
-
-Best on dev: coverage >= 0.5, dense >= 0.35 (dev abstention accuracy 100.0%). Evidence coverage ratio: 1.0 (dev citation F1 by ratio: {0.5: 0.706, 0.6: 0.781, 0.8: 0.879, 1.0: 0.905}).

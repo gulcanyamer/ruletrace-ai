@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource-variable/source-serif-4";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Palette: cool "archive paper" neutrals with a deep verification teal.
+  Semantic colours carry meaning only: carmine = contradiction, amber = needs
+  review, teal = verified/compliant, slate = superseded or neutral.
+*/
+:root {
+  --canvas: #f3f5f4;
+  --surface: #ffffff;
+  --surface-2: #eef1f0;
+  --ink: #18222b;
+  --ink-2: #4d5a64;
+  --ink-3: #75828b;
+  --rule: #d9dfdd;
+  --accent: #17675f;
+  --accent-soft: #dcefeb;
+  --contra: #b0253c;
+  --contra-soft: #f8e3e6;
+  --review: #9a6412;
+  --review-soft: #f7ecd6;
+  --ok: #17675f;
+  --ok-soft: #dcefeb;
+  --info: #3c5a8a;
+  --info-soft: #e2e9f5;
+}
+.dark {
+  --canvas: #0e1417;
+  --surface: #151d21;
+  --surface-2: #1b252a;
+  --ink: #e3e9ea;
+  --ink-2: #a9b5b9;
+  --ink-3: #7d8a8f;
+  --rule: #27343a;
+  --accent: #55b8a9;
+  --accent-soft: #163632;
+  --contra: #f07a8b;
+  --contra-soft: #3a1c22;
+  --review: #e3b35c;
+  --review-soft: #352a15;
+  --ok: #55b8a9;
+  --ok-soft: #163632;
+  --info: #8fb0e3;
+  --info-soft: #1c2a40;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-contra: var(--contra);
+  --color-contra-soft: var(--contra-soft);
+  --color-review: var(--review);
+  --color-review-soft: var(--review-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+}
+
+html,
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Document text (clauses, quotations) is set in a serif so evidence reads as the source itself. */
+.doc-text {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+.highlight-flash {
+  animation: flash 1.6s ease-out 1;
+}
+@keyframes flash {
+  from {
+    background: var(--accent-soft);
+  }
+}

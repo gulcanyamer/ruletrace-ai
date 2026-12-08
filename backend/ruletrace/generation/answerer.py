@@ -29,6 +29,7 @@ from ruletrace.retrieval.index import (
 )
 from ruletrace.retrieval.query import VERSION_HINT_RE, AnalyzedQuery, analyze_query
 from ruletrace.rules.conflicts import ConflictFinding
+from ruletrace.rules.extraction import SYNONYMS
 from ruletrace.security import detect_injection
 from ruletrace.text import quote_in_text, split_sentences, tokenize
 
@@ -308,10 +309,10 @@ class AnswerService:
         (AbstentionPolicy.evidence_coverage_ratio) of the query terms covered by the
         best-covering hit, so weakly related clauses are not cited.
         """
-        terms = query_terms(aq)
+        terms = {SYNONYMS.get(t, t) for t in query_terms(aq)}
 
         def cov(h: SearchHit) -> int:
-            return len(terms & set(tokenize(h.record.index_text)))
+            return len(terms & {SYNONYMS.get(t, t) for t in tokenize(h.record.index_text)})
 
         best = max((cov(h) for h in hits[:5]), default=0)
         chosen = [hits[0]]
