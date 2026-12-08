@@ -79,7 +79,9 @@ class Settings(BaseSettings):
 
 
 def _is_local_url(url: str) -> bool:
-    return any(h in url for h in ("localhost", "127.0.0.1", "0.0.0.0", "host.docker.internal", "ollama:"))
+    return any(
+        h in url for h in ("localhost", "127.0.0.1", "0.0.0.0", "host.docker.internal", "ollama:")
+    )
 
 
 @lru_cache
