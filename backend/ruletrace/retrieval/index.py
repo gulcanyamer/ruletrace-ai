@@ -135,6 +135,16 @@ class SearchIndex:
 
     # ------------------------------------------------------------------ search
 
+    def _dense_text(self, aq: AnalyzedQuery) -> str:
+        """An English-only embedder cannot read Turkish; give it the English expansion terms."""
+        if (
+            aq.language == "tr"
+            and not getattr(self.embedder, "multilingual", False)
+            and aq.expansions
+        ):
+            return " ".join(aq.expansions)
+        return aq.retrieval_text
+
     def search(
         self,
         query: str | AnalyzedQuery,
@@ -156,11 +166,13 @@ class SearchIndex:
             timings["bm25_ms"] = (time.perf_counter() - t) * 1000
         if method in (RetrievalMethod.DENSE, RetrievalMethod.HYBRID):
             t = time.perf_counter()
-            q_vec = self.embedder.encode([aq.retrieval_text])[0]
+            q_vec = self.embedder.encode([self._dense_text(aq)])[0]
             dense_scores = self.vectors @ q_vec if len(self.records) else np.zeros(0)
             timings["dense_ms"] = (time.perf_counter() - t) * 1000
 
-        bm25_ranks = _ranks(bm25_scores, allowed, require_positive=True) if bm25_scores is not None else {}
+        bm25_ranks = (
+            _ranks(bm25_scores, allowed, require_positive=True) if bm25_scores is not None else {}
+        )
         dense_ranks = _ranks(dense_scores, allowed) if dense_scores is not None else {}
 
         if method == RetrievalMethod.BM25:
@@ -209,7 +221,9 @@ class SearchIndex:
         )
 
 
-def _ranks(scores: np.ndarray, allowed: np.ndarray, require_positive: bool = False) -> dict[int, int]:
+def _ranks(
+    scores: np.ndarray, allowed: np.ndarray, require_positive: bool = False
+) -> dict[int, int]:
     idx = [i for i in np.argsort(-scores, kind="stable") if allowed[i]]
     if require_positive:
         idx = [i for i in idx if scores[i] > 0]
@@ -237,9 +251,7 @@ def _recency(doc: DocumentRow) -> tuple:
 def build_index(
     session: Session, embedder: Embedder, reranker: Reranker | None = None, rrf_k: int = 60
 ) -> SearchIndex:
-    documents = list(
-        session.scalars(select(DocumentRow).options(selectinload(DocumentRow.chunks)))
-    )
+    documents = list(session.scalars(select(DocumentRow).options(selectinload(DocumentRow.chunks))))
     latest = latest_document_ids(documents)
     records: list[ChunkRecord] = []
     rows = []
@@ -271,7 +283,9 @@ def build_index(
                 )
             )
     # Embeddings are cached in the database per model, so restarts do not re-embed.
-    missing = [i for i, c in enumerate(rows) if c.embedding is None or c.embedding_model != embedder.name]
+    missing = [
+        i for i, c in enumerate(rows) if c.embedding is None or c.embedding_model != embedder.name
+    ]
     if missing:
         new_vectors = embedder.encode([rows[i].index_text for i in missing])
         for i, vec in zip(missing, new_vectors, strict=True):

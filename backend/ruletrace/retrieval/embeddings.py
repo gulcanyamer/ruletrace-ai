@@ -21,6 +21,7 @@ logger = logging.getLogger(__name__)
 
 class Embedder(Protocol):
     name: str
+    multilingual: bool
 
     def encode(self, texts: list[str]) -> np.ndarray: ...
 
@@ -48,6 +49,7 @@ class WordLlamaEmbedder:
             cache_dir=Path(wordllama.__file__).parent, disable_download=True
         )
         self.name = "wordllama/l2_supercat-256"
+        self.multilingual = False
 
     def encode(self, texts: list[str]) -> np.ndarray:
         if not texts:
@@ -67,6 +69,9 @@ class SentenceTransformerEmbedder:
             ) from exc
         self._model = SentenceTransformer(model_name)
         self.name = model_name
+        self.multilingual = any(
+            k in model_name.lower() for k in ("multilingual", "m3", "labse", "e5")
+        )
 
     def encode(self, texts: list[str]) -> np.ndarray:
         vectors = self._model.encode(texts, normalize_embeddings=True, show_progress_bar=False)
@@ -79,6 +84,7 @@ class HashingEmbedder:
     def __init__(self, dim: int = 512) -> None:
         self.dim = dim
         self.name = f"hashing-{dim}"
+        self.multilingual = False
 
     def encode(self, texts: list[str]) -> np.ndarray:
         out = np.zeros((len(texts), self.dim), dtype=np.float32)
