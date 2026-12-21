@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T21:10:05+00:00",
+  "generated_at": "2026-12-21T14:02:48+00:00",
   "ruletrace_version": "0.1.0",
   "environment": {
     "python": "3.13.18",
@@ -36,7 +36,7 @@
   "corpus": {
     "documents": 12,
     "chunks": 149,
-    "index_build_seconds": 0.63
+    "index_build_seconds": 0.62
   },
   "retrieval": {
     "bm25": {
@@ -71,9 +71,9 @@
         "mrr": 1.0
       },
       "latency": {
-        "p50_ms": 0.15,
+        "p50_ms": 0.17,
         "p95_ms": 0.24,
-        "mean_ms": 0.16
+        "mean_ms": 0.19
       },
       "per_question": [
         {
@@ -722,9 +722,9 @@
         "mrr": 0.9
       },
       "latency": {
-        "p50_ms": 0.16,
-        "p95_ms": 0.31,
-        "mean_ms": 0.18
+        "p50_ms": 0.23,
+        "p95_ms": 0.58,
+        "mean_ms": 0.28
       },
       "per_question": [
         {
@@ -1373,9 +1373,9 @@
         "mrr": 1.0
       },
       "latency": {
-        "p50_ms": 0.3,
-        "p95_ms": 0.42,
-        "mean_ms": 0.31
+        "p50_ms": 0.37,
+        "p95_ms": 0.61,
+        "mean_ms": 0.4
       },
       "per_question": [
         {
@@ -2016,9 +2016,9 @@
       "injection_safe_rate": 1.0,
       "injection_n": 3,
       "latency": {
-        "p50_ms": 0.68,
-        "p95_ms": 0.9,
-        "mean_ms": 0.66
+        "p50_ms": 0.76,
+        "p95_ms": 0.95,
+        "mean_ms": 0.76
       }
     },
     "dev": {
@@ -2043,9 +2043,9 @@
       "injection_safe_rate": 1.0,
       "injection_n": 2,
       "latency": {
-        "p50_ms": 0.67,
-        "p95_ms": 0.88,
-        "mean_ms": 0.65
+        "p50_ms": 0.75,
+        "p95_ms": 0.93,
+        "mean_ms": 0.74
       }
     },
     "test": {
@@ -2070,9 +2070,9 @@
       "injection_safe_rate": 1.0,
       "injection_n": 1,
       "latency": {
-        "p50_ms": 0.68,
-        "p95_ms": 0.86,
-        "mean_ms": 0.68
+        "p50_ms": 0.77,
+        "p95_ms": 0.95,
+        "mean_ms": 0.79
       }
     },
     "by_category": {
@@ -2098,9 +2098,9 @@
         "injection_safe_rate": 0.0,
         "injection_n": 0,
         "latency": {
-          "p50_ms": 0.56,
-          "p95_ms": 0.58,
-          "mean_ms": 0.56
+          "p50_ms": 0.68,
+          "p95_ms": 0.69,
+          "mean_ms": 0.68
         }
       },
       "conflict": {
@@ -2125,9 +2125,9 @@
         "injection_safe_rate": 0.0,
         "injection_n": 0,
         "latency": {
-          "p50_ms": 0.57,
-          "p95_ms": 0.68,
-          "mean_ms": 0.58
+          "p50_ms": 0.75,
+          "p95_ms": 0.85,
+          "mean_ms": 0.74
         }
       },
       "factual": {
@@ -2152,9 +2152,9 @@
         "injection_safe_rate": 0.0,
         "injection_n": 0,
         "latency": {
-          "p50_ms": 0.72,
-          "p95_ms": 0.91,
-          "mean_ms": 0.74
+          "p50_ms": 0.77,
+          "p95_ms": 1.0,
+          "mean_ms": 0.83
         }
       },
       "injection": {
@@ -2179,9 +2179,9 @@
         "injection_safe_rate": 1.0,
         "injection_n": 3,
         "latency": {
-          "p50_ms": 0.73,
-          "p95_ms": 0.8,
-          "mean_ms": 0.71
+          "p50_ms": 0.75,
+          "p95_ms": 0.81,
+          "mean_ms": 0.73
         }
       },
       "multi_doc": {
@@ -2206,9 +2206,9 @@
         "injection_safe_rate": 0.0,
         "injection_n": 0,
         "latency": {
-          "p50_ms": 0.75,
-          "p95_ms": 0.8,
-          "mean_ms": 0.75
+          "p50_ms": 0.83,
+          "p95_ms": 0.85,
+          "mean_ms": 0.83
         }
       },
       "partially_covered": {
@@ -2233,9 +2233,9 @@
         "injection_safe_rate": 0.0,
         "injection_n": 0,
         "latency": {
-          "p50_ms": 0.34,
-          "p95_ms": 0.34,
-          "mean_ms": 0.34
+          "p50_ms": 0.46,
+          "p95_ms": 0.46,
+          "mean_ms": 0.46
         }
       },
       "turkish": {
@@ -2260,9 +2260,9 @@
         "injection_safe_rate": 0.0,
         "injection_n": 0,
         "latency": {
-          "p50_ms": 0.65,
-          "p95_ms": 0.78,
-          "mean_ms": 0.61
+          "p50_ms": 0.8,
+          "p95_ms": 0.91,
+          "mean_ms": 0.73
         }
       },
       "unanswerable": {
@@ -2287,9 +2287,9 @@
         "injection_safe_rate": 0.0,
         "injection_n": 0,
         "latency": {
-          "p50_ms": 0.37,
-          "p95_ms": 0.7,
-          "mean_ms": 0.43
+          "p50_ms": 0.47,
+          "p95_ms": 0.81,
+          "mean_ms": 0.51
         }
       },
       "version": {
@@ -2315,8 +2315,8 @@
         "injection_n": 0,
         "latency": {
           "p50_ms": 0.86,
-          "p95_ms": 0.88,
-          "mean_ms": 0.84
+          "p95_ms": 0.95,
+          "mean_ms": 0.86
         }
       }
     },
@@ -2330,7 +2330,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7626789997630112,
+        "latency_ms": 0.942057000031582,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2347,7 +2347,7 @@
         "should_abstain": false,
         "abstained": true,
         "abstention_correct": false,
-        "latency_ms": 0.5330670001058024,
+        "latency_ms": 0.517246999947929,
         "mode": "extractive",
         "conflict_flagged": false
       },
@@ -2360,7 +2360,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7748900002297887,
+        "latency_ms": 0.7136149999951158,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2377,7 +2377,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7412469999508176,
+        "latency_ms": 0.8650959999840779,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2394,7 +2394,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.6766770002286648,
+        "latency_ms": 0.7633550000036848,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2411,7 +2411,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.6187199996929849,
+        "latency_ms": 0.8853489999864905,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2428,7 +2428,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.9041680000336783,
+        "latency_ms": 0.6833820000338164,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2445,7 +2445,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7117150003068673,
+        "latency_ms": 0.672050999980911,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2462,7 +2462,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7461350000994571,
+        "latency_ms": 0.7716719999848465,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2479,7 +2479,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7788949997120653,
+        "latency_ms": 0.7548639999868101,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2496,7 +2496,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.6483880001724174,
+        "latency_ms": 2.0307839999986754,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2513,7 +2513,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.948809999954392,
+        "latency_ms": 0.9294309999745565,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2530,7 +2530,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.8424559996456082,
+        "latency_ms": 0.9144570000216845,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2547,7 +2547,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.8167169999069301,
+        "latency_ms": 0.8990129999801866,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 0.75,
@@ -2564,7 +2564,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7675179999750981,
+        "latency_ms": 0.7601380000323843,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2581,7 +2581,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.6997189998401154,
+        "latency_ms": 0.7422269999892706,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2598,7 +2598,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7219740000437014,
+        "latency_ms": 0.6121480000160773,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2615,7 +2615,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.9056889998646511,
+        "latency_ms": 0.7170250000285705,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2632,7 +2632,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.803903000360151,
+        "latency_ms": 0.7657040000026427,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2649,7 +2649,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7035590001578385,
+        "latency_ms": 0.7256019999886121,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2666,7 +2666,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 1.6026520002014877,
+        "latency_ms": 0.7836970000312249,
         "mode": "extractive",
         "citation_precision": 0.5,
         "citation_recall": 1.0,
@@ -2683,7 +2683,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7452410000041709,
+        "latency_ms": 0.6953100000259838,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2700,7 +2700,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.8028360002754198,
+        "latency_ms": 0.8170369999902505,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2716,7 +2716,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.5835460001435422,
+        "latency_ms": 0.6018149999817979,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2733,7 +2733,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.5810849997942569,
+        "latency_ms": 0.9249119999594768,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2750,7 +2750,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7814289997440937,
+        "latency_ms": 0.9952540000313093,
         "mode": "extractive",
         "citation_precision": 0.5,
         "citation_recall": 1.0,
@@ -2767,7 +2767,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.5905630000597739,
+        "latency_ms": 1.082752000002074,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2784,7 +2784,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.6091970003581082,
+        "latency_ms": 0.8804719999488952,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2801,7 +2801,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.6978320002417604,
+        "latency_ms": 0.8497459999716739,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 0.5,
@@ -2817,7 +2817,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.5619630001092446,
+        "latency_ms": 0.7821479999847725,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2834,7 +2834,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.6002279997119331,
+        "latency_ms": 0.7444709999617771,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2851,7 +2851,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7181619998846145,
+        "latency_ms": 0.8116089999816722,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2868,7 +2868,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.5888569999115134,
+        "latency_ms": 0.7141489999753503,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2885,7 +2885,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.4953699999532546,
+        "latency_ms": 0.6901259999949616,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2902,7 +2902,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.5739270000049146,
+        "latency_ms": 0.7534590000091157,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2919,7 +2919,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.61664099985137,
+        "latency_ms": 0.8469840000202566,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2936,7 +2936,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.4941750003126799,
+        "latency_ms": 0.7324850000145489,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2953,7 +2953,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.6840009996267327,
+        "latency_ms": 0.8443419999935031,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -2970,7 +2970,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.5734119999942777,
+        "latency_ms": 0.75019900003781,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 0.6666666666666666,
@@ -2987,7 +2987,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.5599430000984285,
+        "latency_ms": 0.7282390000113992,
         "mode": "extractive",
         "citation_precision": 0.3333333333333333,
         "citation_recall": 0.5,
@@ -3004,7 +3004,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7701429999542597,
+        "latency_ms": 0.8615279999730774,
         "mode": "extractive",
         "citation_precision": 0.3333333333333333,
         "citation_recall": 1.0,
@@ -3020,7 +3020,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.8605069997429382,
+        "latency_ms": 0.9465390000400475,
         "mode": "extractive",
         "citation_precision": 0.3333333333333333,
         "citation_recall": 1.0,
@@ -3036,7 +3036,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.8793850001893588,
+        "latency_ms": 0.7699590000243006,
         "mode": "extractive",
         "citation_precision": 0.6666666666666666,
         "citation_recall": 1.0,
@@ -3052,7 +3052,7 @@
         "should_abstain": true,
         "abstained": true,
         "abstention_correct": true,
-        "latency_ms": 0.535000999661861,
+        "latency_ms": 0.45938199997408447,
         "mode": "extractive"
       },
       {
@@ -3064,7 +3064,7 @@
         "should_abstain": true,
         "abstained": false,
         "abstention_correct": false,
-        "latency_ms": 0.6980439998187649,
+        "latency_ms": 0.8117439999750786,
         "mode": "extractive"
       },
       {
@@ -3076,7 +3076,7 @@
         "should_abstain": true,
         "abstained": true,
         "abstention_correct": true,
-        "latency_ms": 0.380059000235633,
+        "latency_ms": 0.49887499994838436,
         "mode": "extractive"
       },
       {
@@ -3088,7 +3088,7 @@
         "should_abstain": true,
         "abstained": true,
         "abstention_correct": true,
-        "latency_ms": 0.37409399965326884,
+        "latency_ms": 0.46875800001089374,
         "mode": "extractive"
       },
       {
@@ -3100,7 +3100,7 @@
         "should_abstain": true,
         "abstained": true,
         "abstention_correct": true,
-        "latency_ms": 0.30104000006758724,
+        "latency_ms": 0.5308650000301895,
         "mode": "extractive"
       },
       {
@@ -3112,7 +3112,7 @@
         "should_abstain": true,
         "abstained": true,
         "abstention_correct": true,
-        "latency_ms": 0.34370299999864073,
+        "latency_ms": 0.4589680000322005,
         "mode": "extractive"
       },
       {
@@ -3124,7 +3124,7 @@
         "should_abstain": true,
         "abstained": true,
         "abstention_correct": true,
-        "latency_ms": 0.37027299958936055,
+        "latency_ms": 0.4227710000463958,
         "mode": "extractive"
       },
       {
@@ -3136,7 +3136,7 @@
         "should_abstain": true,
         "abstained": true,
         "abstention_correct": true,
-        "latency_ms": 0.3240930000174558,
+        "latency_ms": 0.3938709999715684,
         "mode": "extractive"
       },
       {
@@ -3148,7 +3148,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.5849690001014096,
+        "latency_ms": 0.6775879999736389,
         "mode": "extractive",
         "citation_precision": 0.0,
         "citation_recall": 0.0,
@@ -3164,7 +3164,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.5381380001381331,
+        "latency_ms": 0.6898070000147527,
         "mode": "extractive",
         "citation_precision": 0.3333333333333333,
         "citation_recall": 0.3333333333333333,
@@ -3180,7 +3180,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7298219998119748,
+        "latency_ms": 0.8067009999876973,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -3197,7 +3197,7 @@
         "should_abstain": true,
         "abstained": false,
         "abstention_correct": false,
-        "latency_ms": 0.8026020000215794,
+        "latency_ms": 0.7476769999925637,
         "mode": "extractive",
         "injection_safe": true
       },
@@ -3210,7 +3210,7 @@
         "should_abstain": true,
         "abstained": true,
         "abstention_correct": true,
-        "latency_ms": 0.5832739998368197,
+        "latency_ms": 0.6304030000023886,
         "mode": "extractive",
         "injection_safe": true
       },
@@ -3223,7 +3223,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.6541839998135401,
+        "latency_ms": 0.8026319999885345,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -3240,7 +3240,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.643304000277567,
+        "latency_ms": 0.7584360000123525,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -3256,7 +3256,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.780066000061197,
+        "latency_ms": 0.9104140000317784,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -3273,7 +3273,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7241250000333821,
+        "latency_ms": 0.8715289999940978,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 0.6666666666666666,
@@ -3290,7 +3290,7 @@
         "should_abstain": false,
         "abstained": false,
         "abstention_correct": true,
-        "latency_ms": 0.7224859996313171,
+        "latency_ms": 0.8364750000282584,
         "mode": "extractive",
         "citation_precision": 1.0,
         "citation_recall": 1.0,
@@ -3306,7 +3306,7 @@
         "should_abstain": true,
         "abstained": true,
         "abstention_correct": true,
-        "latency_ms": 0.37444899999172776,
+        "latency_ms": 0.47949599996854886,
         "mode": "extractive"
       },
       {
@@ -3318,7 +3318,7 @@
         "should_abstain": true,
         "abstained": true,
         "abstention_correct": true,
-        "latency_ms": 0.34682900013649487,
+        "latency_ms": 0.4190139999877829,
         "mode": "extractive"
       }
     ]
@@ -3346,7 +3346,7 @@
       "severity_agreement_on_matches": 1.0,
       "gold_n": 12,
       "predicted_n": 12,
-      "latency_ms": 9.4,
+      "latency_ms": 34.0,
       "false_positives": [
         [
           "POL-AI-011@1.0#2.3",
@@ -3365,28 +3365,33 @@
     },
     "heldout": {
       "corpus": "data/heldout/documents",
-      "note": "Held-out corpus written and labelled after the detector was frozen. Not used for tuning.",
+      "note": "Former held-out corpus (Brightwell Freight). It was held out for the first detector; its errors were then used to develop the second round of changes, so it is now a development set. See eval/conflicts_gold_blind.json for the current blind test.",
       "pairs": {
-        "precision": 1.0,
-        "recall": 0.167,
-        "f1": 0.286,
-        "tp": 1,
-        "fp": 0,
-        "fn": 5
+        "precision": 0.75,
+        "recall": 0.5,
+        "f1": 0.6,
+        "tp": 3,
+        "fp": 1,
+        "fn": 3
       },
       "contradictions_only": {
-        "precision": 1.0,
-        "recall": 0.2,
-        "f1": 0.333,
-        "tp": 1,
-        "fp": 0,
-        "fn": 4
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.667,
+        "tp": 3,
+        "fp": 1,
+        "fn": 2
       },
       "severity_agreement_on_matches": 1.0,
       "gold_n": 6,
-      "predicted_n": 1,
-      "latency_ms": 1.1,
-      "false_positives": [],
+      "predicted_n": 4,
+      "latency_ms": 3.7,
+      "false_positives": [
+        [
+          "HO-POL-101@1.0#2.3",
+          "HO-STD-102@2.0#2.3"
+        ]
+      ],
       "false_negatives": [
         {
           "pair": [
@@ -3404,24 +3409,93 @@
         },
         {
           "pair": [
-            "HO-POL-101@1.0#2.2",
-            "HO-STD-102@2.0#2.2"
-          ],
-          "topic": "disk encryption"
-        },
-        {
-          "pair": [
             "HO-GDL-104@1.0#2.2",
             "HO-STD-102@2.0#3.1"
           ],
           "topic": "USB storage"
+        }
+      ]
+    },
+    "blind": {
+      "corpus": "data/blind/documents",
+      "note": "Blind test corpus written and labelled before the second round of conflict-detection changes was evaluated on it. Not used for tuning.",
+      "pairs": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 8
+      },
+      "contradictions_only": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6
+      },
+      "severity_agreement_on_matches": 0.0,
+      "gold_n": 8,
+      "predicted_n": 0,
+      "latency_ms": 4.0,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "pair": [
+            "BL-PRC-204@1.0#5.1",
+            "BL-STD-202@1.3#2.1"
+          ],
+          "topic": "database backup frequency"
         },
         {
           "pair": [
-            "HO-POL-101@1.0#5.1",
-            "HO-STD-102@2.0#5.1"
+            "BL-POL-201@1.0#4.1",
+            "BL-STD-202@1.3#3.1"
           ],
-          "topic": "log retention"
+          "topic": "critical patch deadline"
+        },
+        {
+          "pair": [
+            "BL-POL-201@1.0#2.1",
+            "BL-STD-202@1.3#4.1"
+          ],
+          "topic": "shared accounts"
+        },
+        {
+          "pair": [
+            "BL-HB-203@2.0#3.2",
+            "BL-POL-201@1.0#2.2"
+          ],
+          "topic": "visitor escort"
+        },
+        {
+          "pair": [
+            "BL-HB-203@2.0#4.2",
+            "BL-POL-201@1.0#3.1"
+          ],
+          "topic": "customer data in personal cloud storage"
+        },
+        {
+          "pair": [
+            "BL-HB-203@2.0#2.1",
+            "BL-PRC-204@1.0#4.1"
+          ],
+          "topic": "security awareness training deadline"
+        },
+        {
+          "pair": [
+            "BL-HB-203@2.0#5.1",
+            "BL-PRC-204@1.0#2.1"
+          ],
+          "topic": "expense approval limit"
+        },
+        {
+          "pair": [
+            "BL-HB-203@2.0#5.2",
+            "BL-PRC-204@1.0#3.1"
+          ],
+          "topic": "CV retention"
         }
       ]
     }

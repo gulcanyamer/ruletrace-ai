@@ -8,6 +8,7 @@ import { useApi } from "@/lib/useApi";
 
 const METHOD_COLORS: Record<string, string> = { bm25: "var(--ink-3)", dense: "var(--info)", hybrid: "var(--accent)", "hybrid+rerank": "var(--review)" };
 const METHOD_LABEL: Record<string, string> = { bm25: "Keyword (BM25)", dense: "Semantic", hybrid: "Hybrid (RRF)", "hybrid+rerank": "Hybrid + rerank" };
+const CORPUS_LABELS: Record<string, string> = { demo: "Demo corpus (development)", heldout: "Brightwell (former held-out)", blind: "Blind test corpus" };
 const tooltip = { contentStyle: { background: "var(--surface)", border: "1px solid var(--rule)", borderRadius: 6, color: "var(--ink)" }, cursor: { fill: "var(--surface-2)" } };
 
 export default function EvaluationPage() {
@@ -34,14 +35,14 @@ function Report({ r }: { r: EvalReport }) {
   const metrics = ["recall@1", "recall@3", "recall@5", "mrr"];
   const retrievalData = metrics.map((m) => ({ metric: m === "mrr" ? "MRR" : m.replace("recall", "Recall"), ...Object.fromEntries(methods.map((k) => [k, r.retrieval[k].all[m]])) }));
   const langData = ["english", "turkish"].map((l) => ({ language: humanize(l), ...Object.fromEntries(methods.map((k) => [k, r.retrieval[k][l].mrr])) }));
-  const conflictData = Object.entries(r.conflicts as Record<string, EvalReport>).map(([name, c]: [string, EvalReport]) => ({ corpus: name === "demo" ? "Demo corpus (development)" : "Held-out corpus", Precision: c.pairs.precision, Recall: c.pairs.recall }));
+  const conflictData = Object.entries(r.conflicts as Record<string, EvalReport>).map(([name, c]: [string, EvalReport]) => ({ corpus: CORPUS_LABELS[name] ?? name, Precision: c.pairs.precision, Recall: c.pairs.recall }));
 
   return (
     <div className="space-y-6">
       <div className="rounded-lg border border-review/30 bg-review-soft p-4 text-sm text-ink">
         <p className="font-medium text-review">How to read these numbers</p>
         <p className="mt-1 text-ink-2">
-          The datasets are small ({r.dataset.questions} questions, {r.conflicts.demo.gold_n} + {r.conflicts.heldout.gold_n} labelled conflicts, {r.scenarios.n} scenarios). One item moves a rate by several points. The demo documents and most labels were written by the same author as the system, so in-corpus scores overstate real-world quality. The held-out conflict corpus, written after the detector was frozen, is the more honest signal.
+          The datasets are small ({r.dataset.questions} questions, {Object.values(r.conflicts as Record<string, EvalReport>).reduce((n, c) => n + c.gold_n, 0)} labelled conflicts, {r.scenarios.n} scenarios). One item moves a rate by several points. The demo documents and most labels were written by the same author as the system, so in-corpus scores overstate real-world quality. The blind conflict corpus, written and labelled before the latest detector changes were run on it, is the more honest signal.
         </p>
       </div>
 
@@ -141,7 +142,7 @@ function Report({ r }: { r: EvalReport }) {
           <div className="mt-3 space-y-2 text-sm">
             {Object.entries(r.conflicts as Record<string, EvalReport>).map(([name, c]: [string, EvalReport]) => (
               <details key={name}>
-                <summary className="cursor-pointer text-ink-2">{name === "demo" ? "Demo corpus" : "Held-out corpus"}: {c.pairs.tp} found, {c.pairs.fn} missed, {c.pairs.fp} false alarms</summary>
+                <summary className="cursor-pointer text-ink-2">{CORPUS_LABELS[name] ?? name}: {c.pairs.tp} found, {c.pairs.fn} missed, {c.pairs.fp} false alarms</summary>
                 <ul className="mt-1 space-y-0.5 pl-4 text-ink-3">
                   {c.false_negatives.map((f: EvalReport) => <li key={f.pair.join()}>Missed: {f.topic}</li>)}
                   {c.false_positives.map((f: string[]) => <li key={f.join()}>False alarm: {f.join(" vs ")}</li>)}

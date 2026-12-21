@@ -58,6 +58,10 @@ class Rule:
     data_classes: set[str] = field(default_factory=set)
     topics: set[str] = field(default_factory=set)
     content_tokens: set[str] = field(default_factory=set)
+    # Content tokens of the main clause, with conditions ('unless ...', 'with
+    # approval ...') removed: what the rule is about, not when it applies.
+    subject_tokens: set[str] = field(default_factory=set)
+    main_clause: str = ""
 
     @property
     def is_conditional(self) -> bool:
@@ -70,7 +74,8 @@ _MODALITY_PATTERNS: list[tuple[Modality, re.Pattern[str]]] = [
     (
         Modality.EXEMPTION,
         re.compile(
-            r"\b(is|are) not (required|mandatory|necessary)\b|\bno longer required\b|\bneed not\b",
+            r"\b(is|are) not (required|mandatory|necessary)\b|\bno longer required\b|\bneed not\b"
+            r"|\bnot mandatory\b|\b(is|are) optional\b",
             re.I,
         ),
     ),
@@ -84,7 +89,8 @@ _MODALITY_PATTERNS: list[tuple[Modality, re.Pattern[str]]] = [
     (
         Modality.OBLIGATION,
         re.compile(
-            r"\b(must|shall|is required to|are required to|is required|are required|requires?)\b",
+            r"\b(must|shall|is required to|are required to|is required|are required|requires?)\b"
+            r"|\b(is|are) mandatory\b",
             re.I,
         ),
     ),
@@ -281,6 +287,10 @@ def extract_rules(record: ChunkRecord) -> list[Rule]:
         modality = detect_modality(sentence)
         if modality is None:
             continue
+        conditions = _conditions(sentence)
+        main_clause = sentence
+        for condition in conditions:
+            main_clause = main_clause.replace(condition, " ")
         rules.append(
             Rule(
                 rule_id=f"{record.chunk_id}:{n}",
@@ -288,18 +298,20 @@ def extract_rules(record: ChunkRecord) -> list[Rule]:
                 sentence=sentence,
                 modality=modality,
                 quantities=extract_quantities(sentence),
-                conditions=_conditions(sentence),
+                conditions=conditions,
                 scope={name for name, rx in _SCOPE_RES.items() if rx.search(sentence)},
                 data_classes=extract_data_classes(sentence),
                 topics=extract_topics(sentence),
-                content_tokens={
-                    SYNONYMS.get(t, t)
-                    for t in tokenize(sentence)
-                    if not t.isdigit() and t not in _UNIT_TOKENS
-                },
+                content_tokens=_content_tokens(sentence),
+                subject_tokens=_content_tokens(main_clause),
+                main_clause=" ".join(main_clause.split()),
             )
         )
     return rules
+
+
+def _content_tokens(text: str) -> set[str]:
+    return {SYNONYMS.get(t, t) for t in tokenize(text) if not t.isdigit() and t not in _UNIT_TOKENS}
 
 
 _UNIT_TOKENS = {"minut", "minute", "hour", "day", "week", "month", "year", "character", "eur"}

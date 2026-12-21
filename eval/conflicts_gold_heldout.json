@@ -1,6 +1,6 @@
 {
   "corpus": "data/heldout/documents",
-  "note": "Held-out corpus written and labelled after the detector was frozen. Not used for tuning.",
+  "note": "Former held-out corpus (Brightwell Freight). It was held out for the first detector; its errors were then used to develop the second round of changes, so it is now a development set. See eval/conflicts_gold_blind.json for the current blind test.",
   "conflicts": [
     {
       "a": "HO-POL-101@1.0#2.1",

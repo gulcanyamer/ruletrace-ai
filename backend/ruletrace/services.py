@@ -78,7 +78,7 @@ class RuleTraceService:
     def rebuild(self) -> None:
         with self._lock, self.db.session() as s:
             self.index = build_index(s, self.embedder, self.reranker, self.settings.rrf_k)
-            self.conflicts = detect_conflicts(self.index.records)
+            self.conflicts = detect_conflicts(self.index.records, embedder=self.embedder)
             self.answers = AnswerService(
                 self.index,
                 self.conflicts,
@@ -216,7 +216,9 @@ class RuleTraceService:
 
     def conflict_findings(self, include_superseded: bool = False) -> list[ConflictFinding]:
         if include_superseded:
-            return detect_conflicts(self._index().records, latest_only=False)
+            return detect_conflicts(
+                self._index().records, latest_only=False, embedder=self.embedder
+            )
         return self.conflicts
 
     def version_families(self) -> list[dict]:

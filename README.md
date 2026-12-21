@@ -177,7 +177,8 @@ Measured with `scripts/run_evaluation.py` on the configuration shipped here (Wor
 | Corpus | Gold pairs | Precision | Recall |
 |---|---|---|---|
 | Demo (detector developed here) | 12 | 0.92 | 0.92 |
-| Held-out (written after the detector was frozen) | 6 | 1.00 | 0.17 |
+| Brightwell (former held-out, now used for development) | 6 | 0.75 | 0.50 |
+| Blind test (written before the latest changes were run on it) | 8 | – (no predictions) | 0.00 |
 
 **Scenario simulator:** 7 of 10 scenarios correct (70%).
 
@@ -185,7 +186,7 @@ How to read these numbers:
 
 - The datasets are small and synthetic; one question moves a rate by 2–5 points.
 - The same person wrote the corpus, the labels and the system, so in-corpus numbers overstate real-world quality.
-- The held-out conflict result is the honest one: the rule extractor recognises a fixed vocabulary of topics, and most held-out conflicts use wording outside it.
+- The blind conflict result is the honest one. Subject matching, embedding similarity and bound-aware number checks raised recall on the former held-out set from 0.17 to 0.50, but those gains did not carry over to new wording: on the blind set the detector finds none of the 8 conflicts (it did not find any before the change either). Most blind rules are phrased without a modal verb ("are kept for 12 months", "are performed weekly") or with very different words on each side. See [docs/evaluation.md](docs/evaluation.md#conflict-detection-round-2).
 - Quote verification is 100% by construction in extractive mode. It only becomes a real measurement with an LLM, which has not been benchmarked here because no LLM was available in the build environment.
 - Similarity and fusion scores are ranking signals, never probabilities that an answer is correct, and the UI does not present them as such.
 
@@ -203,7 +204,8 @@ backend/ruletrace/
 backend/tests/   unit and API tests
 frontend/        Next.js interface
 data/demo/       12 synthetic Quillon Systems documents (source + rendered)
-data/heldout/    4 synthetic Brightwell Freight documents for held-out testing
+data/heldout/    4 synthetic Brightwell Freight documents (former held-out, now development)
+data/blind/      4 synthetic Corvane Instruments documents for blind conflict testing
 eval/            QA set, conflict gold labels, scenarios, results
 scripts/         document generator, benchmark CLI
 docs/            architecture, decisions, API, evaluation, limitations, screenshots
@@ -221,7 +223,7 @@ docs/            architecture, decisions, API, evaluation, limitations, screensh
 
 The short version (details in [docs/limitations.md](docs/limitations.md)):
 
-- Rule extraction and conflict detection are pattern-based and tuned to the vocabulary of the demo corpus. Held-out recall is 0.17.
+- Rule extraction and conflict detection are pattern-based and developed on the demo and Brightwell corpora. Recall on the blind test corpus is 0.00 (0 of 8).
 - Offline Turkish support relies on a glossary; Turkish questions outside it retrieve poorly unless the multilingual embedding backend is enabled.
 - Extractive answers quote English sources even for Turkish questions.
 - Prompt-injection detection is heuristic. It reduces risk but cannot guarantee that every injection is caught.
@@ -230,7 +232,7 @@ The short version (details in [docs/limitations.md](docs/limitations.md)):
 
 ## Future work
 
-- Learned rule extraction (a small fine-tuned model or LLM-assisted extraction with verification) to lift held-out conflict recall.
+- Learned rule extraction (a small fine-tuned model or LLM-assisted extraction with verification) to lift blind-test conflict recall, starting with rules stated as plain facts ("are kept for 12 months").
 - Benchmark LLM mode (faithfulness, quote verification) with a local model on a larger, independently labelled dataset.
 - Multilingual embeddings by default once model download is acceptable; Turkish answer generation.
 - Authentication, per-user workspaces and audit logs.

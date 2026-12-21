@@ -7,7 +7,8 @@ styles for DOCX, plain text for TXT).
 
 Usage:
   uv run --project backend python scripts/generate_demo_documents.py           # demo corpus
-  uv run --project backend python scripts/generate_demo_documents.py heldout   # held-out test corpus
+  uv run --project backend python scripts/generate_demo_documents.py heldout   # former held-out corpus
+  uv run --project backend python scripts/generate_demo_documents.py blind     # blind test corpus
 """
 
 from __future__ import annotations
@@ -20,7 +21,11 @@ from docx import Document as DocxDocument
 from fpdf import FPDF
 
 ROOT = Path(__file__).resolve().parents[1]
-CORPORA = {"demo": ROOT / "data" / "demo", "heldout": ROOT / "data" / "heldout"}
+CORPORA = {
+    "demo": ROOT / "data" / "demo",
+    "heldout": ROOT / "data" / "heldout",
+    "blind": ROOT / "data" / "blind",
+}
 
 # Which output format each demo document is rendered to. Most are PDF because
 # PDF is the most common format for policies and has real page numbers.
@@ -28,6 +33,8 @@ FORMATS = {
     "HB-EMP-007_v4.0": "docx",
     "POL-AI-011_v1.0": "docx",
     "POL-RET-010_v1.0": "txt",
+    "BL-HB-203_v2.0": "docx",
+    "BL-PRC-204_v1.0": "txt",
 }
 
 FOOTER = "Fictional company - synthetic document"

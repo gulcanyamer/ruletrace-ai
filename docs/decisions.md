@@ -52,7 +52,7 @@ Short records of the choices that shaped the project, with the alternatives that
 
 **Why.** The output is explainable ("Value mismatch: 12 characters vs 14 characters") and deterministic, which matters for a feature whose job is to raise flags for humans. An LLM-based comparison would generalise better but would need its own verification and a real evaluation set.
 
-**Consequence.** Precision is high, but recall on the held-out corpus is 0.17 because its conflicts use topics and wording outside the taxonomy. This is the main limitation of the project and the first item of future work.
+**Consequence.** Precision is high, but recall on unseen documents is low. On the first held-out corpus recall was 0.17 because its conflicts used topics and wording outside the taxonomy. A second round added topic-free candidates (IDF-weighted subject overlap and embedding similarity) and bound-aware number checks; that lifted recall on that corpus to 0.50 but found none of the 8 conflicts in a new blind corpus. This is the main limitation of the project and the first item of future work.
 
 ## 9. "Needs review" as a first-class outcome
 
@@ -66,7 +66,7 @@ Short records of the choices that shaped the project, with the alternatives that
 
 ## 11. Synthetic corpus and a held-out set
 
-**Why.** Real company policies are confidential and copyrighted. The demo documents describe a fictional company and were written for this project. Because the same person wrote the documents, the labels and the system, a second fictional company's documents were written *after* the conflict detector was frozen and are used only for testing.
+**Why.** Real company policies are confidential and copyrighted. The demo documents describe a fictional company and were written for this project. Because the same person wrote the documents, the labels and the system, a second fictional company's documents were written *after* the conflict detector was frozen and were used only for testing. After their errors were used to develop the second round of conflict changes, they became a development set, and a third fictional company's documents (`data/blind/`) were written and labelled before those changes were run on them.
 
 ## 12. Next.js frontend talking to a REST API
 

@@ -1,4 +1,10 @@
-from ruletrace.rules.conflicts import ConflictType, Severity, compare_rules
+from ruletrace.rules.conflicts import (
+    ConflictType,
+    Severity,
+    compare_rules,
+    subject_similarity,
+    subject_weights,
+)
 from ruletrace.rules.extraction import Modality, extract_quantities, extract_rules
 from ruletrace.rules.versions import ChangeKind, compare_versions
 from tests.conftest import make_record
@@ -84,6 +90,62 @@ def test_disjoint_data_classes_are_not_compared():
     a = rule("Personal devices must not access Confidential data.", "POL-DATA-004")
     b = rule("Personal devices may access Internal data.", "POL-BYOD-006")
     assert compare_rules(a, b) is None
+
+
+def test_rules_outside_the_topic_list_are_compared_by_subject():
+    # No fine-grained topic covers visitor badges; the main clauses match once the
+    # condition is set aside, so the numeric mismatch is still found.
+    a = rule("Visitor badges must be returned within 2 days.", "POL-FAC-001")
+    b = rule(
+        "Visitor badges must be returned within 5 days unless the host extends the visit in writing.",
+        "STD-FAC-002",
+    )
+    assert not a.topics and not b.topics
+    assert "unless" not in b.subject_tokens and "badge" in b.subject_tokens
+    finding = compare_rules(a, b)
+    assert finding and finding.topic == "similar_subject"
+    assert finding.conflict_type == ConflictType.NUMERIC_MISMATCH
+
+
+def test_unrelated_rules_outside_the_topic_list_are_not_compared():
+    a = rule("Visitors must sign the register at reception.", "POL-FAC-001")
+    b = rule("Contractors must not park in the staff car park.", "STD-FAC-002")
+    assert compare_rules(a, b) is None
+
+
+def test_subject_weights_discount_words_every_rule_uses():
+    rules = [
+        rule("Employees must lock filing cabinets.", "A-1"),
+        rule("Employees must wear badges.", "A-2"),
+        rule("Employees must shred printouts.", "A-3"),
+    ]
+    weights = subject_weights(rules)
+    (shared,) = rules[0].subject_tokens & rules[1].subject_tokens  # 'employees'
+    assert weights[shared] == min(weights.values())
+    assert subject_similarity(rules[0], rules[1], weights) < subject_similarity(rules[0], rules[1])
+
+
+def test_plain_value_outside_a_bound_is_a_numeric_conflict():
+    a = rule("Security logs must be retained for 1 year.", "POL-AA-001")
+    b = rule("Security logs must be retained for at least 2 years.", "STD-AA-002")
+    finding = compare_rules(a, b)
+    assert finding and finding.conflict_type == ConflictType.NUMERIC_MISMATCH
+    c = rule("Security logs must be retained for 3 years.", "POL-AA-003")
+    assert compare_rules(b, c) is None, "3 years satisfies 'at least 2 years'"
+
+
+def test_mandatory_and_not_mandatory_are_detected():
+    assert rule("Disk encryption is mandatory on laptops.").modality == Modality.OBLIGATION
+    assert rule("Disk encryption is recommended but not mandatory.").modality == Modality.EXEMPTION
+
+
+def test_semantic_similarity_admits_rules_with_different_wording():
+    a = rule("Visitor badges must be handed back within 2 days.", "POL-FAC-001")
+    b = rule("Guest passes must be given back within 5 days.", "STD-FAC-002")
+    assert compare_rules(a, b) is None, "no shared topic and little word overlap"
+    finding = compare_rules(a, b, semantic=0.9)
+    assert finding and finding.topic == "similar_subject"
+    assert compare_rules(a, b, semantic=0.3) is None
 
 
 def test_version_comparison_detects_changes_and_renumbering():

@@ -266,11 +266,11 @@ def tune_abstention(service: RuleTraceService, questions: list[dict]) -> dict:
 # ------------------------------------------------------------------ conflicts & scenarios
 
 
-def evaluate_conflicts(records, gold_path: Path) -> dict:
+def evaluate_conflicts(records, gold_path: Path, embedder=None) -> dict:
     gold = json.loads(gold_path.read_text(encoding="utf-8"))
     gold_pairs = {frozenset((g["a"], g["b"])): g for g in gold["conflicts"]}
     t = time.perf_counter()
-    findings = detect_conflicts(records)
+    findings = detect_conflicts(records, embedder=embedder)
     elapsed = (time.perf_counter() - t) * 1000
     predicted = {f.pair_key: f for f in findings}
     tp = [k for k in predicted if k in gold_pairs]
@@ -360,11 +360,17 @@ def run(cfg: EvalConfig | None = None, tune: bool = False) -> dict:
         report["retrieval"] = evaluate_retrieval(service, questions)
         report["answers"] = evaluate_answers(service, questions)
         report["conflicts"] = {
-            "demo": evaluate_conflicts(service.index.records, EVAL_DIR / "conflicts_gold.json")
+            "demo": evaluate_conflicts(
+                service.index.records, EVAL_DIR / "conflicts_gold.json", service.embedder
+            )
         }
         report["scenarios"] = evaluate_scenarios(service, EVAL_DIR / "scenarios.jsonl")
         heldout = _service(REPO_ROOT / "data" / "heldout" / "documents", cfg, Path(tmp) / "heldout")
         report["conflicts"]["heldout"] = evaluate_conflicts(
-            heldout.index.records, EVAL_DIR / "conflicts_gold_heldout.json"
+            heldout.index.records, EVAL_DIR / "conflicts_gold_heldout.json", heldout.embedder
+        )
+        blind = _service(REPO_ROOT / "data" / "blind" / "documents", cfg, Path(tmp) / "blind")
+        report["conflicts"]["blind"] = evaluate_conflicts(
+            blind.index.records, EVAL_DIR / "conflicts_gold_blind.json", blind.embedder
         )
     return report

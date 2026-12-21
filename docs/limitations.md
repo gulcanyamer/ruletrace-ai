@@ -10,8 +10,9 @@ RuleTrace AI is a portfolio project that demonstrates evidence-based policy anal
 
 ## Rule extraction and conflicts
 
-- Rules are extracted with patterns over modal verbs, numbers and conditions, and assigned topics from a fixed taxonomy (`RULE_TOPICS` in `backend/ruletrace/rules/extraction.py`). Rules whose wording falls outside that taxonomy get no topic and are never compared.
-- On the held-out corpus, written after the detector was frozen, conflict recall is **0.17** (1 of 6). The demo-corpus figure (0.92) measures fit to the corpus it was developed on, not generalisation.
+- Rules are extracted with patterns over modal verbs, numbers and conditions, and assigned topics from a fixed taxonomy (`RULE_TOPICS` in `backend/ruletrace/rules/extraction.py`). Rules outside that taxonomy are only compared when their main clauses are similar enough (IDF-weighted word overlap or embedding similarity).
+- Sentences without a modal verb ("Backups are performed weekly", "Records are kept for 12 months") are not recognised as rules at all.
+- On the blind test corpus conflict recall is **0.00** (0 of 8). On the former held-out corpus it rose from 0.17 to 0.50 after its errors were used for development, so that figure is no longer a test result. The demo-corpus figure (0.92) measures fit to the corpus it was developed on, not generalisation.
 - Precedence notes are heuristics (newer effective date, explicit "takes precedence" clauses). Real precedence depends on governance rules the system doesn't know.
 - Exceptions are only recognised when they are phrased as conditions or exemptions in the same or a closely related clause.
 
