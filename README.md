@@ -2,6 +2,8 @@
 
 **Evidence-first document and policy analysis.** Ask questions about a set of internal policies and get answers that cite the exact clause, page, section and version, or an explicit "the documents don't say". Compare policy versions, find rules that contradict each other, and check a scenario against every applicable rule.
 
+**[Live demo](https://ruletrace-ai.onrender.com)** (read-only, synthetic documents). It runs on a free instance that sleeps when idle, so the first load can take about a minute. Try [a question where two policies disagree](https://ruletrace-ai.onrender.com/assistant?q=How%20long%20are%20access%20logs%20retained%3F).
+
 ![RuleTrace AI demo](docs/demo.gif)
 
 > **All documents in this repository are synthetic.** "Quillon Systems Inc." and "Brightwell Freight Ltd." are fictional companies invented for this project. No real organisation's policies, names, logos or data are used.
