@@ -40,6 +40,7 @@ def system_info(service: Service) -> SystemInfoOut:
         llm_model=s.llm_model if s.llm_provider != LLMProvider.EXTRACTIVE else None,
         sends_data_externally=s.sends_data_externally,
         privacy_notice=notice,
+        read_only=s.read_only,
         max_upload_mb=s.max_upload_mb,
         supported_formats=["pdf", "docx", "txt", "md"],
     )

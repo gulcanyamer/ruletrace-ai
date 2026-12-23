@@ -58,6 +58,10 @@ class Settings(BaseSettings):
     evidence_coverage_ratio: float = 1.0
 
     max_upload_mb: int = 15
+    # Public demo: block uploads, deletes and resets so visitors share an unchanging library.
+    read_only: bool = False
+    # Directory with the exported frontend; when set, the API also serves the UI.
+    static_dir: Path | None = None
     cors_origins: list[str] = ["http://localhost:3000"]
     log_level: str = "INFO"
     log_json: bool = False

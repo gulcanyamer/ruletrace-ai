@@ -10,6 +10,11 @@ class RuleTraceError(Exception):
         self.message = message
 
 
+class ReadOnlyError(RuleTraceError):
+    status_code = 403
+    code = "read_only"
+
+
 class NotFoundError(RuleTraceError):
     status_code = 404
     code = "not_found"

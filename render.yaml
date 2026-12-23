@@ -1,0 +1,10 @@
+# Render Blueprint for the public read-only demo (free plan, no secrets needed).
+services:
+  - type: web
+    name: ruletrace-ai
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health

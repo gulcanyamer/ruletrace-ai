@@ -101,6 +101,15 @@ docker compose up --build
 
 Open http://localhost:3000. The API is on http://localhost:8000 (interactive docs at `/docs`). The demo corpus is loaded on first start.
 
+### Public read-only demo
+
+`deploy/Dockerfile` builds one image in which FastAPI also serves the exported frontend, so it needs a single port and fits in 512 MB of memory. Uploads, deletes and resets are disabled (`RULETRACE_READ_ONLY=true`). [`render.yaml`](render.yaml) deploys it on Render's free plan.
+
+```bash
+docker build -f deploy/Dockerfile -t ruletrace-demo .
+docker run --rm -p 7860:7860 ruletrace-demo     # http://localhost:7860
+```
+
 ### Local development
 
 Requirements: Python 3.12+, [uv](https://docs.astral.sh/uv/), Node.js 22.
@@ -207,6 +216,7 @@ data/demo/       12 synthetic Quillon Systems documents (source + rendered)
 data/heldout/    4 synthetic Brightwell Freight documents (former held-out, now development)
 data/blind/      4 synthetic Corvane Instruments documents for blind conflict testing
 eval/            QA set, conflict gold labels, scenarios, results
+deploy/          single-container demo image
 scripts/         document generator, benchmark CLI
 docs/            architecture, decisions, API, evaluation, limitations, screenshots
 ```

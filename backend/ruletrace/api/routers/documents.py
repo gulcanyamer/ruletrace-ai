@@ -5,11 +5,19 @@ from fastapi.responses import FileResponse
 
 from ruletrace.api.deps import get_service
 from ruletrace.api.schemas import ChunkOut, DocumentDetailOut, DocumentOut, UploadResultOut
-from ruletrace.errors import ValidationFailed
+from ruletrace.errors import ReadOnlyError, ValidationFailed
 from ruletrace.services import RuleTraceService, UploadOutcome
 
 router = APIRouter(prefix="/api/documents", tags=["documents"])
 Service = Annotated[RuleTraceService, Depends(get_service)]
+
+
+def require_writable(service: Service) -> None:
+    if service.settings.read_only:
+        raise ReadOnlyError("This demo is read-only: uploads, deletes and resets are disabled.")
+
+
+Writable = Depends(require_writable)
 
 _MEDIA_TYPES = {
     "pdf": "application/pdf",
@@ -40,7 +48,7 @@ def list_documents(service: Service) -> list[DocumentOut]:
     return [DocumentOut.of(d, latest) for d in docs]
 
 
-@router.post("", response_model=list[UploadResultOut], status_code=201)
+@router.post("", response_model=list[UploadResultOut], status_code=201, dependencies=[Writable])
 async def upload_documents(
     service: Service, files: Annotated[list[UploadFile], File()]
 ) -> list[UploadResultOut]:
@@ -56,7 +64,7 @@ async def upload_documents(
     return _outcomes(service, service.upload(payload))
 
 
-@router.post("/demo/reset", response_model=list[UploadResultOut])
+@router.post("/demo/reset", response_model=list[UploadResultOut], dependencies=[Writable])
 def reset_demo(service: Service) -> list[UploadResultOut]:
     """Delete every document and reload the synthetic demo corpus."""
     return _outcomes(service, service.load_demo_documents(reset=True))
@@ -83,6 +91,6 @@ def download_file(doc_id: str, service: Service) -> FileResponse:
     )
 
 
-@router.delete("/{doc_id}", status_code=204)
+@router.delete("/{doc_id}", status_code=204, dependencies=[Writable])
 def delete_document(doc_id: str, service: Service) -> None:
     service.delete_document(doc_id)

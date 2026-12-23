@@ -200,6 +200,7 @@ export interface SystemInfo {
   llm_model: string | null;
   sends_data_externally: boolean;
   privacy_notice: string;
+  read_only: boolean;
   max_upload_mb: number;
   supported_formats: string[];
 }

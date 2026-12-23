@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse
 
 from ruletrace import __version__
 from ruletrace.api.routers import analysis, documents, system
+from ruletrace.api.static import ExportedFrontend
 from ruletrace.config import Settings, get_settings
 from ruletrace.errors import RuleTraceError
 from ruletrace.logging_config import configure_logging, log_event
@@ -92,6 +93,8 @@ def create_app(
     app.include_router(system.router)
     app.include_router(documents.router)
     app.include_router(analysis.router)
+    if settings.static_dir:  # mounted last so API routes and /docs take precedence
+        app.mount("/", ExportedFrontend(directory=settings.static_dir, html=True), name="frontend")
     return app
 
 

@@ -439,5 +439,6 @@ class SystemInfoOut(BaseModel):
     llm_model: str | None
     sends_data_externally: bool
     privacy_notice: str
+    read_only: bool
     max_upload_mb: int
     supported_formats: list[str]

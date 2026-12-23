@@ -9,7 +9,7 @@ Scores returned by search and ask endpoints are **ranking signals** (BM25, cosin
 | Method | Path | Description |
 |---|---|---|
 | GET | `/api/health` | `{"status": "ok", "chunks_indexed": 149}` |
-| GET | `/api/system` | Active embedding model, LLM provider, reranker, thresholds and a privacy notice. `sends_data_externally` is `true` when an external LLM API is configured. |
+| GET | `/api/system` | Active embedding model, LLM provider, reranker, thresholds and a privacy notice. `sends_data_externally` is `true` when an external LLM API is configured; `read_only` is `true` when the library cannot be changed. |
 | GET | `/api/stats` | Corpus counts: documents, current versions, chunks, rules by modality, conflicts by severity and topic. |
 | GET | `/api/evaluation` | The latest benchmark report (`eval/results/latest.json`). |
 

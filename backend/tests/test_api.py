@@ -1,5 +1,11 @@
 """Integration tests through the HTTP API with the demo corpus."""
 
+from fastapi.testclient import TestClient
+
+from ruletrace.api.main import create_app
+from ruletrace.config import EmbeddingBackend, Settings
+from ruletrace.retrieval.embeddings import HashingEmbedder
+from ruletrace.services import RuleTraceService
 from tests.conftest import DEMO_DIR
 
 
@@ -91,3 +97,41 @@ def test_not_found_and_delete(api_client):
     doc = api_client.get("/api/documents").json()[0]
     assert api_client.delete(f"/api/documents/{doc['id']}").status_code == 204
     assert len(api_client.get("/api/documents").json()) == 11
+
+
+def test_read_only_demo_blocks_changes(tmp_path):
+    settings = Settings(
+        data_dir=tmp_path, embedding_backend=EmbeddingBackend.HASHING, read_only=True
+    )
+    service = RuleTraceService(settings, embedder=HashingEmbedder())
+    with TestClient(create_app(settings, service)) as client:
+        assert client.get("/api/system").json()["read_only"] is True
+        docs = client.get("/api/documents").json()
+        note = [("files", ("note.txt", b"1.1 Staff must sign in.", "text/plain"))]
+        blocked = [
+            client.post("/api/documents", files=note),
+            client.post("/api/documents/demo/reset"),
+            client.delete(f"/api/documents/{docs[0]['id']}"),
+        ]
+        assert [(r.status_code, r.json()["error"]) for r in blocked] == [(403, "read_only")] * 3
+        assert client.get("/api/documents").json() == docs
+        ask = client.post("/api/ask", json={"question": "How long are access logs retained?"})
+        assert ask.status_code == 200
+
+
+def test_exported_frontend_is_served_next_to_the_api(tmp_path):
+    web = tmp_path / "web"
+    web.mkdir()
+    for name in ("index", "assistant", "404"):
+        (web / f"{name}.html").write_text(f"<h1>{name}</h1>")
+    settings = Settings(
+        data_dir=tmp_path / "var", embedding_backend=EmbeddingBackend.HASHING, static_dir=web
+    )
+    service = RuleTraceService(settings, embedder=HashingEmbedder())
+    with TestClient(create_app(settings, service)) as client:
+        assert client.get("/").text == "<h1>index</h1>"
+        assert client.get("/assistant?q=hello").text == "<h1>assistant</h1>"
+        missing = client.get("/nope")
+        assert (missing.status_code, missing.text) == (404, "<h1>404</h1>")
+        assert client.get("/api/health").json()["status"] == "ok"
+        assert client.get("/api/nope").status_code == 404

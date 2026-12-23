@@ -33,7 +33,7 @@ export default function SettingsPage() {
               <dt className="text-ink-3">Embeddings</dt><dd>{s.embedding_model} <span className="text-ink-3">({s.embedding_backend})</span></dd>
               <dt className="text-ink-3">Reranker</dt><dd>{s.reranker}</dd>
               <dt className="text-ink-3">Answer generation</dt><dd>{s.llm_provider === "extractive" ? "Extractive, no LLM" : `${s.llm_provider}: ${s.llm_model}`}</dd>
-              <dt className="text-ink-3">Upload limit</dt><dd>{s.max_upload_mb} MB per file, {s.supported_formats.join(", ").toUpperCase()}</dd>
+              <dt className="text-ink-3">Uploads</dt><dd>{s.read_only ? "Disabled in this demo" : <>{s.max_upload_mb} MB per file, {s.supported_formats.join(", ").toUpperCase()}</>}</dd>
               <dt className="text-ink-3">Version</dt><dd>{s.version}</dd>
             </dl>
           )}

@@ -11,6 +11,8 @@ import { useApi } from "@/lib/useApi";
 export default function DocumentsPage() {
   const docs = useApi(api.documents);
   const system = useApi(api.system);
+  const readOnly = system.data?.read_only === true;
+  const writable = system.data?.read_only === false;
   const [selected, setSelected] = useState<Doc | null>(null);
   const [results, setResults] = useState<UploadResult[] | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -53,7 +55,7 @@ export default function DocumentsPage() {
         title="Documents"
         description="Upload PDF, DOCX or TXT policies. Each file is parsed into clauses with page numbers, classified, checked for duplicates and versions, and indexed."
         actions={
-          confirmReset ? (
+          !writable ? undefined : confirmReset ? (
             <div className="flex items-center gap-2 text-sm">
               <span className="text-ink-2">Remove all documents and reload the demo set?</span>
               <Button variant="danger" onClick={reset} loading={uploading}>Reset library</Button>
@@ -65,20 +67,26 @@ export default function DocumentsPage() {
         }
       />
 
-      <div
-        onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(e) => { e.preventDefault(); setDragging(false); upload(Array.from(e.dataTransfer.files)); }}
-        className={cx("mb-6 flex flex-wrap items-center gap-4 rounded-lg border border-dashed px-5 py-4", dragging ? "border-accent bg-accent-soft" : "border-rule bg-surface")}
-      >
-        <FileUp className="size-5 text-ink-3" aria-hidden />
-        <div className="flex-1 text-sm">
-          <p className="font-medium">Drop files here or choose them</p>
-          <p className="text-ink-3">PDF, DOCX, TXT or MD, up to {system.data?.max_upload_mb ?? 15} MB each. {system.data?.privacy_notice}</p>
+      {readOnly ? (
+        <p className="mb-6 rounded-lg border border-rule bg-surface px-5 py-4 text-sm text-ink-2">
+          This public demo is read-only, so the library stays the same for every visitor. Run RuleTrace locally to upload your own documents.
+        </p>
+      ) : writable && (
+        <div
+          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(e) => { e.preventDefault(); setDragging(false); upload(Array.from(e.dataTransfer.files)); }}
+          className={cx("mb-6 flex flex-wrap items-center gap-4 rounded-lg border border-dashed px-5 py-4", dragging ? "border-accent bg-accent-soft" : "border-rule bg-surface")}
+        >
+          <FileUp className="size-5 text-ink-3" aria-hidden />
+          <div className="flex-1 text-sm">
+            <p className="font-medium">Drop files here or choose them</p>
+            <p className="text-ink-3">PDF, DOCX, TXT or MD, up to {system.data?.max_upload_mb ?? 15} MB each. {system.data?.privacy_notice}</p>
+          </div>
+          <input ref={input} type="file" multiple accept=".pdf,.docx,.txt,.md" className="sr-only" id="file-input" onChange={(e) => { upload(Array.from(e.target.files ?? [])); e.target.value = ""; }} />
+          <Button variant="primary" onClick={() => input.current?.click()} loading={uploading}>Choose files</Button>
         </div>
-        <input ref={input} type="file" multiple accept=".pdf,.docx,.txt,.md" className="sr-only" id="file-input" onChange={(e) => { upload(Array.from(e.target.files ?? [])); e.target.value = ""; }} />
-        <Button variant="primary" onClick={() => input.current?.click()} loading={uploading}>Choose files</Button>
-      </div>
+      )}
 
       {error && <div className="mb-4"><ErrorState message={error} /></div>}
       {results && (
@@ -150,7 +158,7 @@ export default function DocumentsPage() {
 
         <aside aria-label="Document details">
           {selected ? (
-            <DocumentPanel doc={selected} onDeleted={() => { setSelected(null); docs.reload(); }} />
+            <DocumentPanel doc={selected} writable={writable} onDeleted={() => { setSelected(null); docs.reload(); }} />
           ) : (
             <EmptyState title="Select a document">Its metadata, extracted rules and links to the original file appear here.</EmptyState>
           )}
@@ -160,7 +168,7 @@ export default function DocumentsPage() {
   );
 }
 
-function DocumentPanel({ doc, onDeleted }: { doc: Doc; onDeleted: () => void }) {
+function DocumentPanel({ doc, writable, onDeleted }: { doc: Doc; writable: boolean; onDeleted: () => void }) {
   const rules = useApi(() => api.documentRules(doc.id), [doc.id]);
   const [confirm, setConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -201,7 +209,7 @@ function DocumentPanel({ doc, onDeleted }: { doc: Doc; onDeleted: () => void }) 
         </ul>
       )}
 
-      <div className="mt-5 border-t border-rule pt-4">
+      {writable && <div className="mt-5 border-t border-rule pt-4">
         {confirm ? (
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <span>Delete this document and its file?</span>
@@ -211,7 +219,7 @@ function DocumentPanel({ doc, onDeleted }: { doc: Doc; onDeleted: () => void }) 
         ) : (
           <Button variant="danger" onClick={() => setConfirm(true)}><Trash2 className="size-4" /> Delete document</Button>
         )}
-      </div>
+      </div>}
     </Panel>
   );
 }

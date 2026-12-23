@@ -64,3 +64,10 @@ jobs:
           curl -fs -o /dev/null localhost:3000/assistant
       - if: always()
         run: docker compose logs --no-color | tail -100
+      - name: Public demo image
+        run: |
+          docker build -f deploy/Dockerfile -t ruletrace-demo .
+          docker run -d --name demo --memory 512m -p 7860:7860 ruletrace-demo
+          for i in $(seq 1 40); do curl -fs localhost:7860/api/health && break; sleep 3; done
+          curl -fs -o /dev/null localhost:7860/assistant
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:7860/api/documents/demo/reset)" = 403
